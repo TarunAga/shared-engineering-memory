@@ -1,0 +1,77 @@
+# Common — Shared Engineering Memory
+
+A small, interactive project workspace for the shared engineering memory idea. **Common is a working visual identity, not a selected commercial brand.**
+
+This repository contains the website and all three complete research/planning documents. It is a frontend planning tool, not an implemented memory backend, production guardrail system, or repository connector.
+
+## Run locally
+
+Requires Node.js 20 or later. No npm dependencies, API keys, model access, or installation step are required.
+
+```sh
+npm start
+```
+
+Open the printed URL, normally `http://127.0.0.1:4173`. Use an HTTP server; loading `index.html` directly from disk is not supported because browsers restrict ES modules under `file://`.
+
+```sh
+npm run check
+```
+
+The development server binds to loopback only and refuses dotfiles/path traversal. It is for local preview, not a production authentication boundary.
+
+## Explore
+
+- **Overview:** product thesis, interactive repository/memory network, document entry points.
+- **Memory lab:** seven illustrative admission scenarios, requester access changes, and freshness controls. These are hand-authored deterministic examples, not real detection or model inference.
+- **Architecture:** clickable system boundaries and ingestion/retrieval perspectives, with full technical references.
+- **Build roadmap:** all 58 tickets across seven phases, expandable acceptance criteria, local checklist persistence, and progress export.
+- **Research desk:** 26 primary sources, categories, text filtering, and local bookmarks.
+- **Document library:** all full Markdown documents with tables of contents, download links, and a Codex kickoff prompt.
+- **Search:** Ctrl/Cmd K searches the full content of every document.
+- **Project notes:** a browser-local scratchpad with Markdown export.
+
+## What is saved
+
+Checklist marks, source bookmarks, and notes are stored in this browser's localStorage. They are **not synced to GitHub, shared with teammates, or evidence of verified implementation progress**. Storage may be unavailable in restricted browser modes; export important notes/progress. The site has no backend, accounts, analytics, external fonts, or model calls.
+
+The source repository is intended to be private. **A private GitHub repository does not automatically make a deployed static website private.** No public hosting or GitHub Pages deployment is configured. Any later hosting needs an explicit access-control choice; do not put secrets into frontend files or browser storage.
+
+## Canonical documents
+
+1. [Product and technical specification](docs/SHARED_ENGINEERING_MEMORY_SPEC.md)
+2. [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
+3. [Codex kickoff](docs/CODEX_START_HERE.md)
+
+Research was checked on 6 December 2026. Estimates, release targets, pricing, and commercial hypotheses are explicitly distinguished from validated outcomes. Vendor descriptions are not independent comparative testing.
+
+Edit the canonical Markdown in `docs/`, then regenerate the browser content bundle:
+
+```sh
+python scripts/sync-content.py
+npm run check
+```
+
+Python 3 is needed only for regeneration. The checked-in bundle makes the website dependency-free at runtime. Do not hand-edit `content.js`.
+
+## Structure
+
+```text
+index.html             Application shell, accessible dialogs, security policy
+styles.css             Responsive interface and reduced-motion support
+app.js                 Views, routing, browser-local state, interactive demos
+lib.js                 Safe Markdown rendering, search, illustrative admission rules
+content.js             Generated full-document content and roadmap/source data
+docs/                  Canonical research and implementation briefs
+scripts/serve.mjs       Loopback development server
+scripts/sync-content.py Document bundler
+tests/                 Content, rendering, search, and demonstration-policy tests
+```
+
+## Verification limits
+
+The initial version passed 10 Node tests plus JavaScript syntax checks. Browser checks covered admission outcomes, requester/freshness controls, checklist persistence across reload, full-document search and section navigation, source filters/bookmarks, architecture selection, and the notes scratchpad. All six main views were checked at a mobile breakpoint for horizontal overflow; the desktop layout was visually inspected. No browser console errors were observed during these checks.
+
+The admission tests verify the explanatory demo's expected branches; they do not establish the security of the future memory platform. Real tenant isolation, identity, source entitlements, ingestion, model processing, MCP, deletion, and backend operations remain work described in the roadmap.
+
+No open-source license is selected for this private project. Do not infer permission to redistribute proprietary project material merely because the site uses standard web technologies.
