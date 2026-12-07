@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-07",
-  "release": "proposal-foundation",
-  "scope": "Synthetic fixture prototype; no production identity, reviewed-memory retrieval, embeddings, graph or dreaming yet.",
-  "nextTask": "R-001",
-  "testCount": 25,
+  "release": "independent-review",
+  "scope": "Synthetic fixture prototype with independent review and immutable approved versions; no approved-memory retrieval, production identity, embeddings, graph or dreaming yet.",
+  "nextTask": "L-001",
+  "testCount": 43,
   "phases": [
     {
       "id": "F",
@@ -422,176 +422,176 @@ export const BUILD_PLAN = {
       "phase": "R",
       "title": "Memory state transition specification",
       "acceptance": "Document allowed transitions and disallowed transitions before adding writes.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "docs/REVIEW_LIFECYCLE.md"
     },
     {
       "id": "R-002",
       "phase": "R",
       "title": "Authoritative reviewer grants",
       "acceptance": "Store review grants outside agent input and scope them to repositories.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-003",
       "phase": "R",
       "title": "Separate review capability",
       "acceptance": "Agent proposal credentials alone cannot call the review operation.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-004",
       "phase": "R",
       "title": "Independent actor requirement",
       "acceptance": "The proposer cannot approve the same candidate through any endpoint.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-005",
       "phase": "R",
       "title": "Cross-repository review authority",
       "acceptance": "Reviewer must cover every source required by a candidate.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-006",
       "phase": "R",
       "title": "Immutable memory version schema",
       "acceptance": "Each promoted version preserves claim, scope and supporting revision hashes.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-007",
       "phase": "R",
       "title": "Review snapshot digest",
       "acceptance": "Bind a decision to the exact claim and evidence inspected.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-008",
       "phase": "R",
       "title": "Optimistic review precondition",
       "acceptance": "Changed evidence or candidate version makes an old review fail.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-009",
       "phase": "R",
       "title": "Evidence entailment checklist",
       "acceptance": "Reviewer records why the cited lines support the claim; presence alone is insufficient.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-010",
       "phase": "R",
       "title": "Reject with reason",
       "acceptance": "A rejection records a bounded reason without adding retrievable knowledge.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-011",
       "phase": "R",
       "title": "Approve transaction",
       "acceptance": "Promotion and its audit event commit atomically exactly once.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-012",
       "phase": "R",
       "title": "Review race test",
       "acceptance": "Concurrent contradictory decisions cannot create two active versions.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-013",
       "phase": "R",
       "title": "Applicability fields",
       "acceptance": "Store repository, branch or revision applicability without claiming deployment state.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-014",
       "phase": "R",
       "title": "Correction by new version",
       "acceptance": "An accepted claim is corrected through supersession rather than silent overwrite.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-015",
       "phase": "R",
       "title": "Review expiry",
       "acceptance": "An unreviewed candidate can expire without silently entering retrieval.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "R-016",
       "phase": "R",
       "title": "Review lifecycle adversarial suite",
       "acceptance": "Exercise self-review, revoked reviewer, stale digest and replay failures.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "P-020"
       ],
-      "evidence": ""
+      "evidence": "tests/review.test.ts"
     },
     {
       "id": "L-001",
@@ -2112,5 +2112,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "platformCommit": "e0964df466fee451dc92ea09b3078ecf2bfa8778"
+  "nextSummary": "Approved versions are stored. Next, make retrieval enforce source visibility, freshness and the full memory lifecycle.",
+  "platformCommit": "cc015b8b52a708e98beb5574ed27395fdee70d89"
 };

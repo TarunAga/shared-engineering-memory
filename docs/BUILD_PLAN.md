@@ -4,7 +4,7 @@ Updated: 7 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastify
 
 ## Current slice and next step
 
-The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review and evidence entailment checks are the next slice, starting at R-001. Fixture identities are intentionally not production authentication.
+The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle begin next at L-001. Fixture identities are intentionally not production authentication.
 
 No embeddings, graph traversal, approved shared-memory retrieval, real source ingestion or dreaming worker is implemented. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
 
@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means implemented with a code/test reference, not a production-readiness claim. `planned` means not built. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 180 small tasks; 35 completed in the fixture prototype. Backend check: 25 tests.
+Total: 180 small tasks; 51 completed in the fixture prototype. Backend check: 43 tests.
 
 ## F: Authorized evidence foundation
 
@@ -100,22 +100,22 @@ Exit gate: Only an authorized independent reviewer can promote an exact evidence
 
 | ID | Status | Task | Acceptance | Prerequisites | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| R-001 | planned | Memory state transition specification | Document allowed transitions and disallowed transitions before adding writes. | P-020 | Not implemented |
-| R-002 | planned | Authoritative reviewer grants | Store review grants outside agent input and scope them to repositories. | P-020 | Not implemented |
-| R-003 | planned | Separate review capability | Agent proposal credentials alone cannot call the review operation. | P-020 | Not implemented |
-| R-004 | planned | Independent actor requirement | The proposer cannot approve the same candidate through any endpoint. | P-020 | Not implemented |
-| R-005 | planned | Cross-repository review authority | Reviewer must cover every source required by a candidate. | P-020 | Not implemented |
-| R-006 | planned | Immutable memory version schema | Each promoted version preserves claim, scope and supporting revision hashes. | P-020 | Not implemented |
-| R-007 | planned | Review snapshot digest | Bind a decision to the exact claim and evidence inspected. | P-020 | Not implemented |
-| R-008 | planned | Optimistic review precondition | Changed evidence or candidate version makes an old review fail. | P-020 | Not implemented |
-| R-009 | planned | Evidence entailment checklist | Reviewer records why the cited lines support the claim; presence alone is insufficient. | P-020 | Not implemented |
-| R-010 | planned | Reject with reason | A rejection records a bounded reason without adding retrievable knowledge. | P-020 | Not implemented |
-| R-011 | planned | Approve transaction | Promotion and its audit event commit atomically exactly once. | P-020 | Not implemented |
-| R-012 | planned | Review race test | Concurrent contradictory decisions cannot create two active versions. | P-020 | Not implemented |
-| R-013 | planned | Applicability fields | Store repository, branch or revision applicability without claiming deployment state. | P-020 | Not implemented |
-| R-014 | planned | Correction by new version | An accepted claim is corrected through supersession rather than silent overwrite. | P-020 | Not implemented |
-| R-015 | planned | Review expiry | An unreviewed candidate can expire without silently entering retrieval. | P-020 | Not implemented |
-| R-016 | planned | Review lifecycle adversarial suite | Exercise self-review, revoked reviewer, stale digest and replay failures. | P-020 | Not implemented |
+| R-001 | done | Memory state transition specification | Document allowed transitions and disallowed transitions before adding writes. | P-020 | docs/REVIEW_LIFECYCLE.md |
+| R-002 | done | Authoritative reviewer grants | Store review grants outside agent input and scope them to repositories. | P-020 | tests/review.test.ts |
+| R-003 | done | Separate review capability | Agent proposal credentials alone cannot call the review operation. | P-020 | tests/review.test.ts |
+| R-004 | done | Independent actor requirement | The proposer cannot approve the same candidate through any endpoint. | P-020 | tests/review.test.ts |
+| R-005 | done | Cross-repository review authority | Reviewer must cover every source required by a candidate. | P-020 | tests/review.test.ts |
+| R-006 | done | Immutable memory version schema | Each promoted version preserves claim, scope and supporting revision hashes. | P-020 | tests/review.test.ts |
+| R-007 | done | Review snapshot digest | Bind a decision to the exact claim and evidence inspected. | P-020 | tests/review.test.ts |
+| R-008 | done | Optimistic review precondition | Changed evidence or candidate version makes an old review fail. | P-020 | tests/review.test.ts |
+| R-009 | done | Evidence entailment checklist | Reviewer records why the cited lines support the claim; presence alone is insufficient. | P-020 | tests/review.test.ts |
+| R-010 | done | Reject with reason | A rejection records a bounded reason without adding retrievable knowledge. | P-020 | tests/review.test.ts |
+| R-011 | done | Approve transaction | Promotion and its audit event commit atomically exactly once. | P-020 | tests/review.test.ts |
+| R-012 | done | Review race test | Concurrent contradictory decisions cannot create two active versions. | P-020 | tests/review.test.ts |
+| R-013 | done | Applicability fields | Store repository, branch or revision applicability without claiming deployment state. | P-020 | tests/review.test.ts |
+| R-014 | done | Correction by new version | An accepted claim is corrected through supersession rather than silent overwrite. | P-020 | tests/review.test.ts |
+| R-015 | done | Review expiry | An unreviewed candidate can expire without silently entering retrieval. | P-020 | tests/review.test.ts |
+| R-016 | done | Review lifecycle adversarial suite | Exercise self-review, revoked reviewer, stale digest and replay failures. | P-020 | tests/review.test.ts |
 
 ## L: Trusted retrieval and lifecycle
 
