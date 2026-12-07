@@ -75,3 +75,10 @@ The initial version passed 10 Node tests plus JavaScript syntax checks. Browser 
 The admission tests verify the explanatory demo's expected branches; they do not establish the security of the future memory platform. Real tenant isolation, identity, source entitlements, ingestion, model processing, MCP, deletion, and backend operations remain work described in the roadmap.
 
 No open-source license is selected for this private project. Do not infer permission to redistribute proprietary project material merely because the site uses standard web technologies.
+
+## GitHub repositories
+
+- [Private tracker and planning website](https://github.com/TarunAga/shared-engineering-memory)
+- [Private platform implementation](https://github.com/TarunAga/shared-engineering-memory-platform)
+
+The tracker and implementation have separate Git histories. Repository visibility does not configure website hosting or access control for a deployed site.
