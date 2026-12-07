@@ -1,0 +1,304 @@
+# Build plan: evidence-backed shared memory to dreaming
+
+Updated: 7 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastify, PostgreSQL, MCP. Status is a committed snapshot, not a live issue integration. Browser checkboxes do not change this plan.
+
+## Current slice and next step
+
+The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review and evidence entailment checks are the next slice, starting at R-001. Fixture identities are intentionally not production authentication.
+
+No embeddings, graph traversal, approved shared-memory retrieval, real source ingestion or dreaming worker is implemented. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
+
+## What dreaming means for this product
+
+Dreaming is a bounded background process that examines reviewed memory, proposes deduplication, contradictions and new typed links, and sends those candidates through the same independent review gate. It does not retrain model weights or turn frequent guesses into facts. A plausible connection is a hypothesis until the supporting source evidence establishes its meaning.
+
+Example: a payment event decision and a billing incident may suggest a compatibility relationship. The worker must cite the original versions and spans, distinguish observed from inferred relationships, and preserve conflicting evidence. Every reader must be permitted to see **all** endpoints and supporting sources. A summary cannot broaden its sources' audience. Deleted or stale leaf evidence invalidates dependent notes and links.
+
+Flow: permitted evidence -> untrusted proposal -> independent review -> versioned memory -> authorized retrieval -> typed graph -> bounded dreaming -> new untrusted proposals. Dream outputs cannot bypass any earlier gate.
+
+## Proposed implementation boundaries
+
+Keep a modular TypeScript service and PostgreSQL first. Evidence, proposals, review decisions, versioned memories, support references, graph edges and job runs are separate records. Begin with relational joins and lexical retrieval. Add local/customer-controlled embeddings only after a held-out relevance baseline; vectors retain tenant, model version and evidence lineage and are never authority. Add a worker and transactional outbox when background invalidation/consolidation is introduced. Split deployment services only after measured queue or serving bottlenecks justify it.
+
+A dream run records tenant and worker identity, source snapshot, leaf evidence, model/prompt/policy versions, budget, outputs and review decisions. Use incremental neighborhoods, job leases and idempotent fingerprints. Avoid global all-pairs linking. Enforce graph hop/depth limits, distinct evidence-origin counts, cancellation on source/ACL changes, per-tenant quotas, a kill switch and quarantine by run. Inference tools receive no approval or permission-grant capability.
+
+## Filtering and release gates
+
+1. Before persistence: consent/scope, size, path and content classification, secret and instruction screening. Initial fixture checks are narrow examples, not production DLP.
+2. Before proposal acceptance: current visible evidence, exact version/hash, applicability, independent reviewer authority and an explicit entailment decision.
+3. Before every read: current requester permissions, source status, memory state and processing destination. Search and get-by-ID share rules.
+4. Before background inference: approved input snapshot, permitted local processing, bounded compute and no raw transcript default.
+5. Before promotion: strict output validation, original citations, contradiction checks, independent review and atomic audit.
+6. After change or deletion: suppress derivatives, invalidate indexes/caches/jobs, preserve tombstones, and test replay cannot restore suppressed knowledge.
+
+Evaluation must separate relevance from truth and safety: held-out question quality, useful-link precision, unsupported-claim rate, contradiction detection, permission leakage, poisoning resistance, deletion lag, latency and cost. Research results are hypotheses for our workload, not promised improvements. Keep a no-dreaming baseline and rollback any regression.
+
+## Research basis and trade-offs
+
+Anthropic's [components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) describes offline organization of retained agent context and evaluations of memory representations. [Sleep-time Compute](https://arxiv.org/abs/2504.13171) studies preparing context before later questions; the reported gains depend on the evaluated tasks. Our explicit independent review, source-entitlement intersection and lineage requirements are product design decisions, not claims that either source guarantees safe team memory. Sources checked 7 December 2026.
+
+Start with human approval: it adds friction but lets us evaluate contamination before considering any narrower automation. Revisit approval policies only with evidence and explicit owner configuration. Keep PostgreSQL for graph edges initially: it simplifies transactions and deletion; revisit a separate graph store only after traversal measurements. Quotas, real identity and retention are release blockers before real multi-user data, even where they appear later in this build order.
+
+## Working rules
+
+Each task below has an ID and testable acceptance condition. `done` means implemented with a code/test reference, not a production-readiness claim. `planned` means not built. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
+
+Total: 180 small tasks; 35 completed in the fixture prototype. Backend check: 25 tests.
+
+## F: Authorized evidence foundation
+
+Exit gate: Synthetic retrieval respects tenant, source visibility and currentness.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| F-001 | done | Dedicated fixture configuration | Startup refuses production mode and non-fixture database targets. | None | tests/policy.test.ts |
+| F-002 | done | Non-bypass serving role | Actual PostgreSQL role has neither superuser nor BYPASSRLS. | None | tests/evidence.test.ts |
+| F-003 | done | Transaction-scoped identity | Pooled connections lose identity after commit and rollback. | None | tests/evidence.test.ts |
+| F-004 | done | Repository access predicate | A principal sees only explicitly granted repositories. | None | tests/evidence.test.ts |
+| F-005 | done | Tenant isolation | A beta canary is unavailable to alpha through SQL, HTTP and MCP. | None | tests/evidence.test.ts |
+| F-006 | done | Revision citations | Every evidence result includes revision, lines and SHA-256. | None | tests/evidence.test.ts |
+| F-007 | done | Current-source filtering | Superseded revisions cannot be retrieved by ID. | None | tests/evidence.test.ts |
+| F-008 | done | Idempotent fixture import | Repeated imports do not duplicate evidence or rewind heads. | None | tests/evidence.test.ts |
+| F-009 | done | Source tombstones | Reimport cannot restore a tombstoned source. | None | tests/evidence.test.ts |
+| F-010 | done | Fixture content screening | Known test secrets and instruction attacks have bodies withheld. | None | tests/policy.test.ts |
+| F-011 | done | Lexical search baseline | Full-text and literal matching operate only on authorized evidence. | None | tests/evidence.test.ts |
+| F-012 | done | Safe HTTP errors | Hidden and absent evidence share a non-disclosing response. | None | tests/evidence.test.ts |
+| F-013 | done | Read-only MCP retrieval | Two real stdio clients retain separate identities. | None | tests/evidence.test.ts |
+| F-014 | done | Isolated disclosure policy | External-model destinations are denied before transport. | None | tests/policy.test.ts |
+| F-015 | done | Client configuration examples | Project-scoped Codex and OpenCode examples avoid global configuration edits. | None | docs/CLIENT_INTEGRATION.md |
+
+## P: Untrusted memory proposals
+
+Exit gate: Agents can submit candidates, but cannot approve or retrieve them as knowledge.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| P-001 | done | Strict proposal contract | Accept only requestKey, claim and evidenceIds; reject authority fields. | F-015 | tests/proposals.test.ts |
+| P-002 | done | Bound proposal size | Claims have at most 1000 characters and one to eight evidence references. | F-015 | tests/proposals.test.ts |
+| P-003 | done | Reject duplicate references | Repeated evidence IDs fail validation rather than inflate support. | F-015 | tests/proposals.test.ts |
+| P-004 | done | Server-owned identity | HTTP fixture resolver and MCP process supply tenant and proposer. | F-015 | tests/proposals.test.ts |
+| P-005 | done | Evidence admission gate | Every supporting ID must be current, synthetic and readable. | F-015 | tests/proposals.test.ts |
+| P-006 | done | Mixed-source visibility gate | One inaccessible supporting source denies the entire proposal. | F-015 | tests/proposals.test.ts |
+| P-007 | done | Unsafe proposal rejection | Known fixture secrets and instruction attempts are rejected without body persistence. | F-015 | tests/proposals.test.ts |
+| P-008 | done | Immutable proposal table | Serving role cannot update or delete proposal records. | F-015 | tests/proposals.test.ts |
+| P-009 | done | Database admission policy | Direct serving-role SQL cannot insert inaccessible support or a forged proposer. | F-015 | tests/proposals.test.ts |
+| P-010 | done | Author-private candidate reads | Other principals receive the same result as an absent proposal. | F-015 | tests/proposals.test.ts |
+| P-011 | done | Stable retry key | Same request key and payload return one proposal ID. | F-015 | tests/proposals.test.ts |
+| P-012 | done | Conflicting retry rejection | Changed payload with the same key returns conflict. | F-015 | tests/proposals.test.ts |
+| P-013 | done | Concurrent retry test | Parallel identical submissions converge on one row. | F-015 | tests/proposals.test.ts |
+| P-014 | done | Submit HTTP endpoint | POST /v1/proposals/submit creates only pending_review candidates. | F-015 | tests/proposals.test.ts |
+| P-015 | done | Read-own HTTP endpoint | POST /v1/proposals/get returns only currently visible own candidates. | F-015 | tests/proposals.test.ts |
+| P-016 | done | Propose MCP tool | A real MCP session can submit a pending candidate. | F-015 | tests/proposals.test.ts |
+| P-017 | done | No agent approval capability | MCP exposes no review, approval or promotion tool. | F-015 | tests/proposals.test.ts |
+| P-018 | done | No proposal retrieval leakage | A unique proposed claim is absent from context search. | F-015 | tests/proposals.test.ts |
+| P-019 | done | Permission-change recheck | Revoking evidence access hides an existing proposal and denies replay. | F-015 | tests/proposals.test.ts |
+| P-020 | done | Source-change recheck | Tombstones and new revisions hide candidates tied to old support. | F-015 | tests/proposals.test.ts |
+
+## R: Independent review and versioned memory
+
+Exit gate: Only an authorized independent reviewer can promote an exact evidence-backed version.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| R-001 | planned | Memory state transition specification | Document allowed transitions and disallowed transitions before adding writes. | P-020 | Not implemented |
+| R-002 | planned | Authoritative reviewer grants | Store review grants outside agent input and scope them to repositories. | P-020 | Not implemented |
+| R-003 | planned | Separate review capability | Agent proposal credentials alone cannot call the review operation. | P-020 | Not implemented |
+| R-004 | planned | Independent actor requirement | The proposer cannot approve the same candidate through any endpoint. | P-020 | Not implemented |
+| R-005 | planned | Cross-repository review authority | Reviewer must cover every source required by a candidate. | P-020 | Not implemented |
+| R-006 | planned | Immutable memory version schema | Each promoted version preserves claim, scope and supporting revision hashes. | P-020 | Not implemented |
+| R-007 | planned | Review snapshot digest | Bind a decision to the exact claim and evidence inspected. | P-020 | Not implemented |
+| R-008 | planned | Optimistic review precondition | Changed evidence or candidate version makes an old review fail. | P-020 | Not implemented |
+| R-009 | planned | Evidence entailment checklist | Reviewer records why the cited lines support the claim; presence alone is insufficient. | P-020 | Not implemented |
+| R-010 | planned | Reject with reason | A rejection records a bounded reason without adding retrievable knowledge. | P-020 | Not implemented |
+| R-011 | planned | Approve transaction | Promotion and its audit event commit atomically exactly once. | P-020 | Not implemented |
+| R-012 | planned | Review race test | Concurrent contradictory decisions cannot create two active versions. | P-020 | Not implemented |
+| R-013 | planned | Applicability fields | Store repository, branch or revision applicability without claiming deployment state. | P-020 | Not implemented |
+| R-014 | planned | Correction by new version | An accepted claim is corrected through supersession rather than silent overwrite. | P-020 | Not implemented |
+| R-015 | planned | Review expiry | An unreviewed candidate can expire without silently entering retrieval. | P-020 | Not implemented |
+| R-016 | planned | Review lifecycle adversarial suite | Exercise self-review, revoked reviewer, stale digest and replay failures. | P-020 | Not implemented |
+
+## L: Trusted retrieval and lifecycle
+
+Exit gate: Only active, current, permitted and reviewed memory can enter context.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| L-001 | planned | Typed retrieval result | Source evidence and reviewed memory use distinct response kinds. | R-016 | Not implemented |
+| L-002 | planned | Accepted-only query | Pending and rejected candidates never enter memory search. | R-016 | Not implemented |
+| L-003 | planned | Support visibility intersection | Requester must read every supporting source before any derived claim is returned. | R-016 | Not implemented |
+| L-004 | planned | Direct-read parity | Get-by-ID enforces the same policy as search. | R-016 | Not implemented |
+| L-005 | planned | Citation expansion | Return original supporting paths, revisions and line spans for a memory. | R-016 | Not implemented |
+| L-006 | planned | Source invalidation mapping | Source changes identify every dependent memory version. | R-016 | Not implemented |
+| L-007 | planned | Needs-revalidation state | Changed source evidence removes memory from trusted retrieval immediately. | R-016 | Not implemented |
+| L-008 | planned | Revalidation review | Reactivation requires a new evidence snapshot and authorized decision. | R-016 | Not implemented |
+| L-009 | planned | Conflict representation | Disagreeing supported claims remain explicit rather than being silently merged. | R-016 | Not implemented |
+| L-010 | planned | Quarantine operation | A permitted operator can immediately suppress unsafe knowledge and its derivatives. | R-016 | Not implemented |
+| L-011 | planned | Logical deletion tombstone | Deleted memory cannot be revived by candidate or job replay. | R-016 | Not implemented |
+| L-012 | planned | Retention purge worker | Erase retained payloads after configured retention while preserving permitted minimal audit data. | R-016 | Not implemented |
+| L-013 | planned | Deletion propagation test | Search, direct read, caches and later graph indexes all suppress deleted content. | R-016 | Not implemented |
+| L-014 | planned | Freshness and coverage response | Report what was checked and abstain when applicability is unknown. | R-016 | Not implemented |
+| L-015 | planned | Bounded context packing | Respect a token budget while keeping evidence with each returned claim. | R-016 | Not implemented |
+| L-016 | planned | Feedback report endpoint | Agents can flag an issue without granting themselves review authority. | R-016 | Not implemented |
+
+## I: Real identity and controlled ingestion
+
+Exit gate: One explicitly selected repository can be ingested within a declared customer boundary.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| I-001 | planned | Production identity adapter | Replace fixture headers with verified subject and tenant claims. | L-016 | Not implemented |
+| I-002 | planned | Repository entitlement adapter | Derive source permissions from an authoritative customer system. | L-016 | Not implemented |
+| I-003 | planned | Revocation behavior contract | Document next-read guarantees, cache limits and in-flight request semantics. | L-016 | Not implemented |
+| I-004 | planned | Repository opt-in manifest | No repository is scanned until the owner explicitly selects it. | L-016 | Not implemented |
+| I-005 | planned | Path allowlist | Ingestion reads only configured source locations. | L-016 | Not implemented |
+| I-006 | planned | Ignore and secret exclusions | Respect exclusions before parsing or sending content elsewhere. | L-016 | Not implemented |
+| I-007 | planned | Symlink containment | A symlink cannot escape the allowed repository root. | L-016 | Not implemented |
+| I-008 | planned | File type and size limits | Binary, generated and oversized files are skipped with safe reason codes. | L-016 | Not implemented |
+| I-009 | planned | Revision identity capture | Record commit, path, content hash and line mapping per evidence chunk. | L-016 | Not implemented |
+| I-010 | planned | Deterministic chunking | Reimporting the same source produces stable chunk identifiers. | L-016 | Not implemented |
+| I-011 | planned | Incremental change detection | Only changed and deleted sources schedule evidence refresh. | L-016 | Not implemented |
+| I-012 | planned | Classifier interface | Content policy is versioned and independent of any single scanner. | L-016 | Not implemented |
+| I-013 | planned | Quarantine intake | Suspicious source is withheld from serving and reviewable by an authorized owner. | L-016 | Not implemented |
+| I-014 | planned | Webhook authentication | Reject unsigned, replayed and wrong-installation events. | L-016 | Not implemented |
+| I-015 | planned | Ingestion idempotency | Duplicate source events do not duplicate or resurrect records. | L-016 | Not implemented |
+| I-016 | planned | End-to-end repository fixture | A synthetic Git repository proves import, revision and deletion behavior. | L-016 | Not implemented |
+
+## E: Local embeddings and hybrid retrieval
+
+Exit gate: Semantic retrieval improves relevance without weakening access or disclosure controls.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| E-001 | planned | Retrieval evaluation set | Create held-out engineering questions, relevant evidence and abstention labels. | I-016 | Not implemented |
+| E-002 | planned | Lexical baseline measurement | Measure precision, recall, latency and citation quality before adding vectors. | I-016 | Not implemented |
+| E-003 | planned | Embedding boundary decision | Choose an explicitly allowed local or customer-controlled inference runtime. | I-016 | Not implemented |
+| E-004 | planned | Model license and resource review | Record license, RAM, CPU/GPU and supported deployment requirements. | I-016 | Not implemented |
+| E-005 | planned | Embedding model version identity | Persist model ID, dimension, tokenizer and preprocessing version. | I-016 | Not implemented |
+| E-006 | planned | Bounded embedding input | Embed only approved evidence or reviewed memory, never quarantined raw intake. | I-016 | Not implemented |
+| E-007 | planned | Vector schema and index migration | Keep tenant, classification and evidence version attached to each vector. | I-016 | Not implemented |
+| E-008 | planned | Idempotent embedding job | Content and model fingerprint prevent duplicate work. | I-016 | Not implemented |
+| E-009 | planned | Model migration and backfill | Old and new vector spaces cannot be silently mixed. | I-016 | Not implemented |
+| E-010 | planned | Authorized vector search | Eligibility is enforced before candidate exposure; no hidden IDs or counts leak. | I-016 | Not implemented |
+| E-011 | planned | Hybrid fusion | Combine lexical and vector ranks against the held-out baseline. | I-016 | Not implemented |
+| E-012 | planned | Reranker boundary | Reranking uses only content permitted for that processing destination. | I-016 | Not implemented |
+| E-013 | planned | Deletion and revocation propagation | Vectors and intermediate results cannot revive suppressed content. | I-016 | Not implemented |
+| E-014 | planned | Embedding failure fallback | Provider failure leaves an authorized lexical path and explicit limitations. | I-016 | Not implemented |
+| E-015 | planned | Hybrid release gate | Adopt semantic search only after quality, isolation and latency checks pass. | I-016 | Not implemented |
+
+## C: Codex and OpenCode workflows
+
+Exit gate: Real sessions can use reviewed knowledge within explicitly verified processing boundaries.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| C-001 | planned | Client capability matrix | Record supported versions, config formats and actual tested behavior. | I-016, L-016 | Not implemented |
+| C-002 | planned | Processing-boundary handshake | Server knows whether client context may leave the customer environment. | I-016, L-016 | Not implemented |
+| C-003 | planned | Disclosure authorization gate | Local transport alone never authorizes source-bearing tool output. | I-016, L-016 | Not implemented |
+| C-004 | planned | Read-only onboarding default | New clients begin without proposal or administrative capabilities. | I-016, L-016 | Not implemented |
+| C-005 | planned | Proposal opt-in control | Owner grants bounded proposal capability separately from retrieval. | I-016, L-016 | Not implemented |
+| C-006 | planned | Client token lifecycle | Issue, rotate and revoke narrowly scoped client credentials. | I-016, L-016 | Not implemented |
+| C-007 | planned | Codex real-session fixture | A real permitted session retrieves evidence and submits an untrusted candidate. | I-016, L-016 | Not implemented |
+| C-008 | planned | OpenCode real-session fixture | Repeat the same workflow with a documented supported version. | I-016, L-016 | Not implemented |
+| C-009 | planned | Structured citation presentation | Clients retain original evidence citations in answers. | I-016, L-016 | Not implemented |
+| C-010 | planned | Session capture minimization | Capture selected durable observations rather than entire transcripts by default. | I-016, L-016 | Not implemented |
+| C-011 | planned | Session-local scratch memory | Temporary observations expire unless deliberately proposed. | I-016, L-016 | Not implemented |
+| C-012 | planned | Hostile tool result test | Repository content cannot override memory policy or trigger privileged writes. | I-016, L-016 | Not implemented |
+| C-013 | planned | Client disconnect recovery | Retries do not duplicate proposals or keep leaked identity state. | I-016, L-016 | Not implemented |
+| C-014 | planned | Integration troubleshooting guide | Document startup, permissions, abstention and boundary-denial behavior. | I-016, L-016 | Not implemented |
+
+## G: Evidence-backed knowledge graph
+
+Exit gate: Links have explicit meaning, evidence, versions and inherited visibility.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| G-001 | planned | Entity identity specification | Separate repositories, services, symbols, contracts, incidents and decisions. | L-016, I-016 | Not implemented |
+| G-002 | planned | Typed relation vocabulary | Define supports, contradicts, supersedes, depends_on and same_entity precisely. | L-016, I-016 | Not implemented |
+| G-003 | planned | Observed versus inferred label | A directly observed dependency is distinct from a model-suggested relationship. | L-016, I-016 | Not implemented |
+| G-004 | planned | Edge version schema | Store source and target versions, evidence IDs, relation type and status. | L-016, I-016 | Not implemented |
+| G-005 | planned | Graph permissions intersection | An edge is visible only if all endpoints and evidence are visible. | L-016, I-016 | Not implemented |
+| G-006 | planned | Deterministic dependency importer | Parse one supported manifest type without model inference. | L-016, I-016 | Not implemented |
+| G-007 | planned | Contract reference extractor | Capture explicit event or API references with exact citations. | L-016, I-016 | Not implemented |
+| G-008 | planned | Entity resolution proposals | Ambiguous aliases require review before merging identities. | L-016, I-016 | Not implemented |
+| G-009 | planned | Edge review operation | Only an authorized independent reviewer activates inferred links. | L-016, I-016 | Not implemented |
+| G-010 | planned | Bounded graph traversal | Enforce hop, node and time limits with policy at each step. | L-016, I-016 | Not implemented |
+| G-011 | planned | Cross-repository query fixture | A question traverses only visible fictional producer and consumer nodes. | L-016, I-016 | Not implemented |
+| G-012 | planned | Contradiction edge fixture | Conflicting claims are shown with separate evidence rather than resolved by frequency. | L-016, I-016 | Not implemented |
+| G-013 | planned | Graph invalidation cascade | A stale source suppresses all dependent active edges and summaries. | L-016, I-016 | Not implemented |
+| G-014 | planned | Graph deletion replay test | Replayed extraction cannot revive a tombstoned node or edge. | L-016, I-016 | Not implemented |
+| G-015 | planned | Graph utility baseline | Measure whether links improve answers compared with retrieval alone. | L-016, I-016 | Not implemented |
+
+## D: Dreaming: bounded background consolidation
+
+Exit gate: Background jobs propose useful connections; they never grant access or approve their own outputs.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| D-001 | planned | Dreaming ADR | Define input, output, authority, budget and prohibited operations. | G-015, E-015, O-015 | Not implemented |
+| D-002 | planned | Tenant-scoped job identity | A worker cannot read another tenant or act as a human reviewer. | G-015, E-015, O-015 | Not implemented |
+| D-003 | planned | Eligible snapshot selector | Select only active reviewed memory and currently permitted evidence. | G-015, E-015, O-015 | Not implemented |
+| D-004 | planned | No raw transcript default | Unreviewed session dumps are excluded from the initial dreaming corpus. | G-015, E-015, O-015 | Not implemented |
+| D-005 | planned | Incremental dirty set | Only changed neighborhoods schedule consolidation work. | G-015, E-015, O-015 | Not implemented |
+| D-006 | planned | Leased job claim | A crashed worker releases or expires a job lease safely. | G-015, E-015, O-015 | Not implemented |
+| D-007 | planned | Stable run fingerprint | Snapshot, prompt, policy and model versions identify one logical run. | G-015, E-015, O-015 | Not implemented |
+| D-008 | planned | Per-tenant compute quota | Enforce time, token, candidate and concurrency limits before work starts. | G-015, E-015, O-015 | Not implemented |
+| D-009 | planned | Local inference adapter | No model call runs until its data-processing boundary is explicitly allowed. | G-015, E-015, O-015 | Not implemented |
+| D-010 | planned | Candidate pair generator | Use scoped entities and retrieval to avoid an unbounded all-pairs scan. | G-015, E-015, O-015 | Not implemented |
+| D-011 | planned | Duplicate-memory proposal | Suggest consolidation while preserving every original version and citation. | G-015, E-015, O-015 | Not implemented |
+| D-012 | planned | Potential contradiction proposal | Surface disagreement with both sides and no automatic truth selection. | G-015, E-015, O-015 | Not implemented |
+| D-013 | planned | Cross-repository relation proposal | Suggest typed relationships with cited supporting source spans. | G-015, E-015, O-015 | Not implemented |
+| D-014 | planned | Missing-knowledge question | Produce a bounded question when evidence is insufficient rather than invent a fact. | G-015, E-015, O-015 | Not implemented |
+| D-015 | planned | Derived lineage record | Every proposed note or edge records all leaf evidence and parent versions. | G-015, E-015, O-015 | Not implemented |
+| D-016 | planned | Cycle and depth guard | Prevent recursive summaries from building unlimited self-support chains. | G-015, E-015, O-015 | Not implemented |
+| D-017 | planned | Independent support accounting | Repeated summaries of one source count as one support origin. | G-015, E-015, O-015 | Not implemented |
+| D-018 | planned | No authority escalation | A worker cannot change ACLs, review grants, policy or accepted memory directly. | G-015, E-015, O-015 | Not implemented |
+| D-019 | planned | Untrusted output validation | Model text is parsed against a strict schema and scanned before candidate storage. | G-015, E-015, O-015 | Not implemented |
+| D-020 | planned | Stale snapshot cancellation | Source change or permission revocation cancels or discards the affected output. | G-015, E-015, O-015 | Not implemented |
+| D-021 | planned | Human review inbox | Reviewers can inspect suggested links, citations and rationale before promotion. | G-015, E-015, O-015 | Not implemented |
+| D-022 | planned | Dry-run diff | A run shows proposed additions and supersessions without changing active knowledge. | G-015, E-015, O-015 | Not implemented |
+| D-023 | planned | Rollback by run | An operator can quarantine every derivative of a specific defective run. | G-015, E-015, O-015 | Not implemented |
+| D-024 | planned | Kill switch | Stop scheduling and cancel permitted in-flight work per tenant. | G-015, E-015, O-015 | Not implemented |
+| D-025 | planned | Poisoning and echo evaluation | Test malicious source, repeated false claims and mutually reinforcing summaries. | G-015, E-015, O-015 | Not implemented |
+| D-026 | planned | Dreaming quality experiment | Compare answer quality with and without reviewed suggestions on held-out tasks. | G-015, E-015, O-015 | Not implemented |
+| D-027 | planned | Dreaming release gate | Ship only if utility improves without policy, deletion or contamination regressions. | G-015, E-015, O-015 | Not implemented |
+
+## O: Operational reliability and private pilot
+
+Exit gate: The reviewed-memory loop operates predictably for a real customer-controlled installation.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| O-001 | planned | Numbered migration ledger | Record migration hashes and reject changed applied migrations. | L-016, I-016 | Not implemented |
+| O-002 | planned | Database backup procedure | Create encrypted customer-controlled backups with documented retention. | L-016, I-016 | Not implemented |
+| O-003 | planned | Restore drill | Restore a fixture backup and verify tombstones and permissions survive. | L-016, I-016 | Not implemented |
+| O-004 | planned | Outbox for lifecycle jobs | Commit state changes and scheduled invalidation work atomically. | L-016, I-016 | Not implemented |
+| O-005 | planned | Bounded retry and dead-letter handling | Failures retry with backoff and stop after a configured limit. | L-016, I-016 | Not implemented |
+| O-006 | planned | Tenant rate limits | Bound reads, proposals and background writes independently. | L-016, I-016 | Not implemented |
+| O-007 | planned | Storage and candidate quotas | A client cannot grow proposal storage without limit. | L-016, I-016 | Not implemented |
+| O-008 | planned | Safe structured telemetry | Logs exclude source text, credentials and hidden cross-tenant identifiers. | L-016, I-016 | Not implemented |
+| O-009 | planned | Audit schema and retention | Record privileged actions with actor, version and reason under scoped access. | L-016, I-016 | Not implemented |
+| O-010 | planned | Health and readiness checks | Readiness covers required DB and worker capabilities without leaking configuration. | L-016, I-016 | Not implemented |
+| O-011 | planned | Service-level objectives | Define measured targets for retrieval latency and invalidation behavior. | L-016, I-016 | Not implemented |
+| O-012 | planned | Load test workload | Exercise representative repository counts, concurrency and permission distributions. | L-016, I-016 | Not implemented |
+| O-013 | planned | Upgrade and rollback runbook | Rehearse failed migration and incompatible worker rollback. | L-016, I-016 | Not implemented |
+| O-014 | planned | Network egress enforcement | A deployment-level deny policy proves prohibited destinations are unreachable. | L-016, I-016 | Not implemented |
+| O-015 | planned | Threat model review | Review tenant escape, poisoning, privileged writes, model egress and deletion. | L-016, I-016 | Not implemented |
+| O-016 | planned | Pilot onboarding and exit criteria | An opt-in pilot has a named owner, data boundary and measurable success conditions. | L-016, I-016 | Not implemented |
+
+## B: Commercial validation
+
+Exit gate: Commercial claims follow measured customer value and verified deployment capabilities.
+
+| ID | Status | Task | Acceptance | Prerequisites | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| B-001 | planned | Target customer hypothesis | Write one buyer, one user and one painful repeated engineering workflow. | O-016 | Not implemented |
+| B-002 | planned | Customer discovery questions | Test workflow and boundary assumptions without presenting unbuilt features as shipped. | O-016 | Not implemented |
+| B-003 | planned | Pilot value measurement | Measure repeated investigation time and citation-supported answer usefulness. | O-016 | Not implemented |
+| B-004 | planned | Packaging options | Compare customer-hosted and managed deployment costs and operational responsibility. | O-016 | Not implemented |
+| B-005 | planned | Pricing experiment plan | Test willingness to pay against measured usage and saved effort. | O-016 | Not implemented |
+| B-006 | planned | Data handling inventory | Document actual stored data, retention, processors and deletion paths. | O-016 | Not implemented |
+| B-007 | planned | Security questionnaire evidence pack | Link each customer-facing claim to a tested control or mark it unavailable. | O-016 | Not implemented |
+| B-008 | planned | Terms and licensing decision | Choose commercial terms and dependency obligations with appropriate legal review. | O-016 | Not implemented |
+| B-009 | planned | Support and release policy | Define supported versions, response expectations and upgrade commitments. | O-016 | Not implemented |
+| B-010 | planned | Go-to-market release gate | Publish product claims only after pilot, security and reliability evidence exists. | O-016 | Not implemented |
+

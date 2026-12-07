@@ -1,3 +1,5 @@
+import { BUILD_PLAN } from './build-plan.js';
+import { renderBuildPlan } from './build-view.js';
 import { DOCUMENTS, SOURCES, PHASES } from './content.js';
 import { escapeHTML as e, renderMarkdown, assessMemory, searchSections } from './lib.js';
 
@@ -24,7 +26,7 @@ const icons = {
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 };
 const icon = (name, cls = '') => `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.grid}</svg>`;
-const navItems = [['overview','Overview','grid'],['lab','Memory lab','flask'],['architecture','Architecture','layers'],['roadmap','Build roadmap','roadmap'],['research','Research desk','research'],['library','Document library','book']];
+const navItems = [['overview','Overview','grid'],['lab','Memory lab','flask'],['architecture','Architecture','layers'],['roadmap','Build roadmap','roadmap'],['checklist','Original checklist','check'],['research','Research desk','research'],['library','Document library','book']];
 const main = document.querySelector('#main');
 let storageAvailable = true;
 function loadState() { try { return JSON.parse(localStorage.getItem('common-workspace-v1') || '{}'); } catch { storageAvailable = false; return {}; } }
@@ -45,7 +47,7 @@ function renderSidebar() {
   <div class="workspace-switch"><span class="project-avatar">sm</span><div><strong>Shared memory</strong><span>Project workspace</span></div><span class="switch-decoration">⌘</span></div>
   <div class="nav-label">EXPLORE THE BLUEPRINT</div>
   <nav>${navItems.map(([id,label,ico]) => `<a href="#${id}" class="nav-item ${currentView === id ? 'active' : ''}" ${currentView === id ? 'aria-current="page"' : ''}>${icon(ico)}<span>${label}</span>${id === 'library' ? '<span class="nav-count">3</span>' : id === 'lab' ? '<span class="nav-new">TRY IT</span>' : ''}</a>`).join('')}</nav>
-  <div class="sidebar-bottom"><div class="sidebar-progress"><div><span>Build checklist</span><strong>${completion()}%</strong></div><div class="progress-track"><span style="width:${completion()}%"></span></div><p>${state.completed.length} of ${totalTasks} tickets checked locally</p></div>
+  <div class="sidebar-bottom"><div class="sidebar-progress"><div><span>Personal checklist</span><strong>${completion()}%</strong></div><div class="progress-track"><span style="width:${completion()}%"></span></div><p>${state.completed.length} of ${totalTasks} tickets checked locally</p></div>
   <button class="notes-button" id="notes-open">${icon('note')}<span>Project notes</span>${icon('plus')}</button>
   <div class="sidebar-footer"><span class="tiny-orbit" aria-hidden="true"></span><div><strong>A considered beginning</strong><span>Public blueprint. Local notes.</span></div></div></div>`;
   document.querySelector('#notes-open').addEventListener('click', openNotes);
@@ -141,7 +143,9 @@ function architecture() {
   main.querySelectorAll('[data-flow]').forEach(button => button.addEventListener('click', () => {architectureFlow=button.dataset.flow;architecture();}));
 }
 
-function roadmap() {
+function roadmap() { renderBuildPlan(main, { plan: BUILD_PLAN, escape: e, download }); }
+
+function legacyRoadmap() {
   main.innerHTML = `${pageHeading('FROM BLUEPRINT TO BUILD','Progress through proof, not promises.','Seven phases. Explicit exit gates. A private pilot before a commercial product.',`<button class="button button-secondary" id="export-progress">${icon('download')}Export progress</button>`)}<div class="roadmap-summary"><div><span class="eyebrow">YOUR LOCAL CHECKLIST</span><strong>${state.completed.length}<span> / ${totalTasks} tickets checked</span></strong><p>This is a planning tracker, not evidence of completed or tested implementation.</p></div><div class="roadmap-summary-progress"><span>${completion()}%</span><div class="progress-track"><span style="width:${completion()}%"></span></div><button class="text-button" id="reset-progress">Reset local checks</button></div></div>
   <div class="phase-list">${PHASES.map((phase,index) => {const done=phase.tasks.filter(task=>state.completed.includes(task.id)).length;return `<details class="phase" ${index === 0 ? 'open' : ''} data-phase="${phase.id}"><summary><span class="phase-code ${done===phase.tasks.length?'complete':''}">${done===phase.tasks.length?icon('check'):phase.id}</span><div class="phase-summary-title"><span>${phase.label}</span><h2>${phase.title}</h2></div><span class="phase-timing">${phase.timing}</span><span class="phase-count">${done}/${phase.tasks.length}</span>${icon('chevron','phase-chevron')}</summary><div class="phase-body"><div class="phase-gate">${icon('shield')}<div><strong>EXIT QUESTION</strong><p>${phase.gate}</p></div></div><div class="task-list">${phase.tasks.map(task => `<label class="task ${state.completed.includes(task.id)?'done':''}"><input type="checkbox" data-ticket="${task.id}" ${state.completed.includes(task.id)?'checked':''}><span class="ticket-id">${task.id}</span><span><strong>${e(task.title)}</strong><span class="task-acceptance">${e(task.acceptance)}</span></span></label>`).join('')}</div></div></details>`;}).join('')}</div><div class="status-banner">${icon('clock')}<div><strong>Timing is an estimate, not a deadline.</strong><span>Assumes two experienced engineers with part-time domain and security review. Never compress isolation work to meet a date.</span></div><a href="${docLink('IMPLEMENTATION_ROADMAP')}">Read the full roadmap</a></div>`;
   main.querySelectorAll('[data-ticket]').forEach(input => input.addEventListener('change', () => {
@@ -149,12 +153,12 @@ function roadmap() {
     const scroll=window.scrollY;
     state.completed=state.completed.filter(id=>id!==input.dataset.ticket);
     if(input.checked) state.completed.push(input.dataset.ticket);
-    persist(); renderSidebar(); roadmap();
+    persist(); renderSidebar(); legacyRoadmap();
     main.querySelectorAll('details').forEach(details=>details.open=openPhases.includes(details.dataset.phase));window.scrollTo(0,scroll);
     main.querySelector(`[data-ticket="${input.dataset.ticket}"]`)?.focus({preventScroll:true});
   }));
   main.querySelector('#export-progress').addEventListener('click', () => download('common-roadmap-progress.json',JSON.stringify({exportedAt:new Date().toISOString(),scope:'browser-local checklist; not verified implementation status',completed:state.completed,totalTickets:totalTasks},null,2),'application/json'));
-  main.querySelector('#reset-progress').addEventListener('click', () => { if(confirm('Reset the checklist on this browser? Your notes and bookmarks will stay.')) {state.completed=[];persist();renderSidebar();roadmap();toast('Local checklist reset.');} });
+  main.querySelector('#reset-progress').addEventListener('click', () => { if(confirm('Reset the checklist on this browser? Your notes and bookmarks will stay.')) {state.completed=[];persist();renderSidebar();legacyRoadmap();toast('Local checklist reset.');} });
 }
 
 function research() {
@@ -201,7 +205,7 @@ function route() {
   document.title=`${navItems.find(item=>item[0]===currentView)[1]} — Common`;
   document.querySelector('#sidebar').classList.remove('mobile-open');document.querySelector('#menu-toggle').setAttribute('aria-expanded','false');
   window.scrollTo(0,0);
-  ({overview,lab,architecture,roadmap,research,library:()=>library(doc,section)})[currentView]();
+  ({overview,lab,architecture,roadmap,checklist:legacyRoadmap,research,library:()=>library(doc,section)})[currentView]();
 }
 
 const searchDialog=document.querySelector('#search-dialog');

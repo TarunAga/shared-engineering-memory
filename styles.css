@@ -3743,3 +3743,16 @@ primary controls and reading content scale up below. */
     font-size:2.25rem
   }
 }
+
+/* Shared implementation tracker: committed status, separate from local checks. */
+.build-next {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;background:var(--surface, #fff);border:1px solid #dce3ee;border-radius:14px;margin:20px 0;}
+.build-next h2 {font-size:21px;margin:8px 0;}.build-next p {color:#53647d;line-height:1.6;}
+.build-controls {display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:16px;margin:28px 0 12px;}
+.build-controls label {display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:600;color:#43546e;}
+.build-controls input,.build-controls select {width:100%;min-width:0;padding:12px;border:1px solid #c6d1e1;border-radius:8px;background:#fff;color:#24334d;font:inherit;font-size:14px;}
+.build-meta {display:flex;align-items:center;flex-wrap:wrap;gap:18px;font-size:12px;color:#53647d;margin-bottom:20px;}.build-meta p {flex:1;min-width:200px;}
+.build-task {border-top:1px solid #e2e8f1;}.build-task>summary {display:flex;align-items:center;gap:14px;padding:16px 0;cursor:pointer;list-style:none;}.build-task>summary strong {flex:1;font-size:14px;line-height:1.5;}
+.build-task-body {padding:0 0 18px 76px;font-size:13px;line-height:1.8;color:#53647d;overflow-wrap:anywhere;}.build-task-body p {margin:5px 0;}.build-task-body a {color:#2459c3;text-decoration:underline;}
+.build-status {font-size:11px;padding:5px 9px;border-radius:20px;background:#f0f3f8;color:#43546e;white-space:nowrap;}.build-status.verified {color:#126147;background:#ddf5e9;}
+.build-task>summary:focus-visible {outline:2px solid #315eff;outline-offset:4px;}
+@media(max-width:700px){.build-controls{grid-template-columns:1fr;}.build-next{align-items:flex-start;flex-direction:column;}.build-task>summary{flex-wrap:wrap;gap:8px;}.build-task>summary strong{flex-basis:65%;}.build-task-body{padding-left:0;}.build-meta{gap:12px;}}

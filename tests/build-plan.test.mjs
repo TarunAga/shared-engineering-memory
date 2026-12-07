@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { BUILD_PLAN } from '../build-plan.js';
+import { filterBuildTasks } from '../build-view.js';
+
+test('granular tracker has unique tasks, valid prerequisites and an acyclic dependency graph',()=>{
+  const tasks=new Map(BUILD_PLAN.tasks.map(task=>[task.id,task]));
+  assert.equal(tasks.size,180); assert.equal(BUILD_PLAN.phases.length,11);
+  assert.match(BUILD_PLAN.platformCommit,/^[a-f0-9]{40}$/);
+  const phases=new Set(BUILD_PLAN.phases.map(phase=>phase.id));
+  const visited=new Set(), active=new Set();
+  function visit(id) {
+    assert.ok(tasks.has(id),`Unknown dependency ${id}`);
+    assert.ok(!active.has(id),`Dependency cycle at ${id}`);
+    if(visited.has(id))return;
+    active.add(id); tasks.get(id).dependsOn.forEach(visit); active.delete(id); visited.add(id);
+  }
+  for(const task of tasks.values()) {
+    assert.ok(phases.has(task.phase)); assert.ok(task.acceptance.length>20);
+    assert.ok(['done','planned'].includes(task.status));
+    if(task.status==='done')assert.ok(task.evidence.length>0);
+    visit(task.id);
+  }
+  assert.equal(tasks.get(BUILD_PLAN.nextTask).status,'planned');
+});
+
+test('search and status filters do not confuse personal progress with shared completion',()=>{
+  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'done'}).length,35);
+  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'planned'}).length,145);
+  assert.equal(filterBuildTasks(BUILD_PLAN,{query:'D-018'})[0].title,'No authority escalation');
+  assert.equal(filterBuildTasks(BUILD_PLAN,{phase:'D',status:'done'}).length,0);
+  assert.ok(filterBuildTasks(BUILD_PLAN,{query:'original citations'}).length>0);
+  assert.equal(filterBuildTasks(BUILD_PLAN,{query:'no_such_task_at_all'}).length,0);
+});
+
+test('downloadable plan contains every task and privacy/review boundaries',async()=>{
+  const text=await readFile(new URL('../docs/BUILD_PLAN.md',import.meta.url),'utf8');
+  for(const task of BUILD_PLAN.tasks)assert.ok(text.includes(`| ${task.id} |`));
+  assert.match(text,/does \*\*not\*\* prove a claim is true/);
+  assert.match(text,/independent review/);
+  assert.match(text,/No embeddings/);
+});

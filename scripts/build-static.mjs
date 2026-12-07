@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const output=resolve(root,'dist');
-const files=['index.html','styles.css','app.js','lib.js','content.js','favicon.svg',
-  'docs/SHARED_ENGINEERING_MEMORY_SPEC.md','docs/IMPLEMENTATION_ROADMAP.md','docs/CODEX_START_HERE.md'];
+const files=['index.html','styles.css','app.js','lib.js','content.js','build-plan.js','build-view.js','favicon.svg',
+  'docs/SHARED_ENGINEERING_MEMORY_SPEC.md','docs/IMPLEMENTATION_ROADMAP.md','docs/CODEX_START_HERE.md','docs/BUILD_PLAN.md'];
 const allowed=new Set([...files,'.nojekyll']);
 await mkdir(output,{recursive:true});
 for(const name of files){
