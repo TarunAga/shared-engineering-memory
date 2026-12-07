@@ -35,7 +35,18 @@ The development server binds to loopback only and refuses dotfiles/path traversa
 
 Checklist marks, source bookmarks, and notes are stored in this browser's localStorage. They are **not synced to GitHub, shared with teammates, or evidence of verified implementation progress**. Storage may be unavailable in restricted browser modes; export important notes/progress. The site has no backend, accounts, analytics, external fonts, or model calls.
 
-The source repository is intended to be private. **A private GitHub repository does not automatically make a deployed static website private.** No public hosting or GitHub Pages deployment is configured. Any later hosting needs an explicit access-control choice; do not put secrets into frontend files or browser storage.
+The user has authorized this tracker repository and its website to be public. The separate platform implementation repository remains private. Do not put secrets into frontend files or browser storage. Visitors' notes, bookmarks, and checklist marks remain local to their browsers.
+
+## Public deployment
+
+GitHub Pages publishes the allowlisted `dist/` artifact through `.github/workflows/pages.yml` after successful checks on pushes to `main`. The workflow can also be run manually. The public site is [Common — Shared Engineering Memory](https://tarunaga.github.io/shared-engineering-memory/).
+
+```sh
+npm run check
+npm run build
+```
+
+The build includes only the six web assets, three canonical Markdown documents, and `.nojekyll`. Server helpers, tests, Git metadata, credentials, and the separate platform implementation are excluded from the deployed artifact. The public GitHub repository itself contains its tracked website source and history, as explicitly authorized.
 
 ## Canonical documents
 
@@ -74,11 +85,11 @@ The initial version passed 10 Node tests plus JavaScript syntax checks. Browser 
 
 The admission tests verify the explanatory demo's expected branches; they do not establish the security of the future memory platform. Real tenant isolation, identity, source entitlements, ingestion, model processing, MCP, deletion, and backend operations remain work described in the roadmap.
 
-No open-source license is selected for this private project. Do not infer permission to redistribute proprietary project material merely because the site uses standard web technologies.
+No open-source license has been selected. Public repository visibility does not itself grant an open-source license.
 
 ## GitHub repositories
 
-- [Private tracker and planning website](https://github.com/TarunAga/shared-engineering-memory)
+- [Public tracker and planning website source](https://github.com/TarunAga/shared-engineering-memory)
 - [Private platform implementation](https://github.com/TarunAga/shared-engineering-memory-platform)
 
 The tracker and implementation have separate Git histories. Repository visibility does not configure website hosting or access control for a deployed site.

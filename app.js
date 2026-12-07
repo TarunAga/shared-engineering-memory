@@ -47,7 +47,7 @@ function renderSidebar() {
   <nav>${navItems.map(([id,label,ico]) => `<a href="#${id}" class="nav-item ${currentView === id ? 'active' : ''}" ${currentView === id ? 'aria-current="page"' : ''}>${icon(ico)}<span>${label}</span>${id === 'library' ? '<span class="nav-count">3</span>' : id === 'lab' ? '<span class="nav-new">TRY IT</span>' : ''}</a>`).join('')}</nav>
   <div class="sidebar-bottom"><div class="sidebar-progress"><div><span>Build checklist</span><strong>${completion()}%</strong></div><div class="progress-track"><span style="width:${completion()}%"></span></div><p>${state.completed.length} of ${totalTasks} tickets checked locally</p></div>
   <button class="notes-button" id="notes-open">${icon('note')}<span>Project notes</span>${icon('plus')}</button>
-  <div class="sidebar-footer"><span class="tiny-orbit" aria-hidden="true"></span><div><strong>A considered beginning</strong><span>Private by intention.</span></div></div></div>`;
+  <div class="sidebar-footer"><span class="tiny-orbit" aria-hidden="true"></span><div><strong>A considered beginning</strong><span>Public blueprint. Local notes.</span></div></div></div>`;
   document.querySelector('#notes-open').addEventListener('click', openNotes);
 }
 

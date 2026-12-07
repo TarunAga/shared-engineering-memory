@@ -5,6 +5,7 @@
   "type": "module",
   "description": "An interactive research and planning workspace for shared engineering memory.",
   "scripts": {
+    "build": "node scripts/build-static.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "node --check app.js && node --check lib.js && node --check content.js && node --test tests/*.test.mjs"
