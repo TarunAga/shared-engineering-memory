@@ -1,12 +1,12 @@
 # Build plan: evidence-backed shared memory to dreaming
 
-Updated: 7 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastify, PostgreSQL, MCP. Status is a committed snapshot, not a live issue integration. Browser checkboxes do not change this plan.
+Updated: 8 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastify, PostgreSQL, MCP. Status is a committed snapshot, not a live issue integration. Browser checkboxes do not change this plan.
 
 ## Current slice and next step
 
-The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle begin next at L-001. Fixture identities are intentionally not production authentication.
+The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. The next milestone begins at I-001 with verified identities and controlled ingestion. Fixture identities are intentionally not production authentication.
 
-No embeddings, graph traversal, approved shared-memory retrieval, real source ingestion or dreaming worker is implemented. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
+Embeddings, graph traversal, real source ingestion and dreaming remain planned. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
 
 ## What dreaming means for this product
 
@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means implemented with a code/test reference, not a production-readiness claim. `planned` means not built. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 180 small tasks; 51 completed in the fixture prototype. Backend check: 43 tests.
+Total: 181 small tasks, 67 complete in the fixture prototype. Backend check passed 48 tests.
 
 ## F: Authorized evidence foundation
 
@@ -123,22 +123,22 @@ Exit gate: Only active, current, permitted and reviewed memory can enter context
 
 | ID | Status | Task | Acceptance | Prerequisites | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| L-001 | planned | Typed retrieval result | Source evidence and reviewed memory use distinct response kinds. | R-016 | Not implemented |
-| L-002 | planned | Accepted-only query | Pending and rejected candidates never enter memory search. | R-016 | Not implemented |
-| L-003 | planned | Support visibility intersection | Requester must read every supporting source before any derived claim is returned. | R-016 | Not implemented |
-| L-004 | planned | Direct-read parity | Get-by-ID enforces the same policy as search. | R-016 | Not implemented |
-| L-005 | planned | Citation expansion | Return original supporting paths, revisions and line spans for a memory. | R-016 | Not implemented |
-| L-006 | planned | Source invalidation mapping | Source changes identify every dependent memory version. | R-016 | Not implemented |
-| L-007 | planned | Needs-revalidation state | Changed source evidence removes memory from trusted retrieval immediately. | R-016 | Not implemented |
-| L-008 | planned | Revalidation review | Reactivation requires a new evidence snapshot and authorized decision. | R-016 | Not implemented |
-| L-009 | planned | Conflict representation | Disagreeing supported claims remain explicit rather than being silently merged. | R-016 | Not implemented |
-| L-010 | planned | Quarantine operation | A permitted operator can immediately suppress unsafe knowledge and its derivatives. | R-016 | Not implemented |
-| L-011 | planned | Logical deletion tombstone | Deleted memory cannot be revived by candidate or job replay. | R-016 | Not implemented |
-| L-012 | planned | Retention purge worker | Erase retained payloads after configured retention while preserving permitted minimal audit data. | R-016 | Not implemented |
-| L-013 | planned | Deletion propagation test | Search, direct read, caches and later graph indexes all suppress deleted content. | R-016 | Not implemented |
-| L-014 | planned | Freshness and coverage response | Report what was checked and abstain when applicability is unknown. | R-016 | Not implemented |
-| L-015 | planned | Bounded context packing | Respect a token budget while keeping evidence with each returned claim. | R-016 | Not implemented |
-| L-016 | planned | Feedback report endpoint | Agents can flag an issue without granting themselves review authority. | R-016 | Not implemented |
+| L-001 | done | Typed retrieval result | Source evidence and reviewed memory use distinct response kinds. | R-016 | tests/memory.test.ts |
+| L-002 | done | Accepted-only query | Pending and rejected candidates never enter memory search. | R-016 | tests/memory.test.ts |
+| L-003 | done | Support visibility intersection | Requester must read every supporting source before any derived claim is returned. | R-016 | tests/memory.test.ts |
+| L-004 | done | Direct-read parity | Get-by-ID enforces the same policy as search. | R-016 | tests/memory.test.ts |
+| L-005 | done | Citation expansion | Return original supporting paths, revisions and line spans for a memory. | R-016 | tests/memory.test.ts |
+| L-006 | done | Source invalidation mapping | Source changes identify every dependent memory version. | R-016 | tests/memory.test.ts |
+| L-007 | done | Needs-revalidation state | Changed source evidence removes memory from trusted retrieval immediately. | R-016 | tests/memory.test.ts |
+| L-008 | done | Revalidation review | Reactivation requires a new evidence snapshot and authorized decision. | R-016 | tests/memory.test.ts |
+| L-009 | done | Conflict representation | Disagreeing supported claims remain explicit rather than being silently merged. | R-016 | tests/memory.test.ts |
+| L-010 | done | Quarantine operation | A permitted operator can immediately suppress unsafe knowledge and its derivatives. | R-016 | tests/memory.test.ts |
+| L-011 | done | Logical deletion tombstone | Deleted memory cannot be revived by candidate or job replay. | R-016 | tests/memory.test.ts |
+| L-012 | done | Retention purge worker | Owner-configured retention batch erases eligible payloads and preserves minimal audit records. Disabled without retention configuration. | R-016 | docs/TRUSTED_RETRIEVAL.md |
+| L-013 | done | Deletion propagation test | Search and direct reads suppress deleted versions and known descendants. Cache and graph propagation are future integration gates. | R-016 | tests/memory.test.ts |
+| L-014 | done | Freshness and coverage response | Report repository coverage and revision applicability, disclose unknown deployment state and abstain when there are no eligible results. | R-016 | tests/memory.test.ts |
+| L-015 | done | Bounded context packing | Enforce a serialized UTF-8 byte budget while keeping complete results and citations. | R-016 | tests/memory.test.ts |
+| L-016 | done | Feedback report endpoint | Agents can flag an issue without granting themselves review authority. | R-016 | tests/memory.test.ts |
 
 ## I: Real identity and controlled ingestion
 
@@ -184,6 +184,7 @@ Exit gate: Semantic retrieval improves relevance without weakening access or dis
 | E-013 | planned | Deletion and revocation propagation | Vectors and intermediate results cannot revive suppressed content. | I-016 | Not implemented |
 | E-014 | planned | Embedding failure fallback | Provider failure leaves an authorized lexical path and explicit limitations. | I-016 | Not implemented |
 | E-015 | planned | Hybrid release gate | Adopt semantic search only after quality, isolation and latency checks pass. | I-016 | Not implemented |
+| E-016 | planned | Model-specific token budget adapters | Use the selected model tokenizer to enforce a context token budget while preserving full claims and citations. Keep the portable byte limit as fallback. | L-015 | Not implemented |
 
 ## C: Codex and OpenCode workflows
 

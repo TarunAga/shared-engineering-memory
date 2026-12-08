@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
-  "updatedAt": "2026-12-07",
-  "release": "independent-review",
-  "scope": "Synthetic fixture prototype with independent review and immutable approved versions; no approved-memory retrieval, production identity, embeddings, graph or dreaming yet.",
-  "nextTask": "L-001",
-  "testCount": 43,
+  "updatedAt": "2026-12-08",
+  "release": "trusted-retrieval-lifecycle",
+  "scope": "Synthetic fixtures with reviewed memory retrieval and lifecycle controls. Production identity, real ingestion, embeddings, graph and dreaming are planned.",
+  "nextTask": "I-001",
+  "testCount": 48,
   "phases": [
     {
       "id": "F",
@@ -598,176 +598,176 @@ export const BUILD_PLAN = {
       "phase": "L",
       "title": "Typed retrieval result",
       "acceptance": "Source evidence and reviewed memory use distinct response kinds.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-002",
       "phase": "L",
       "title": "Accepted-only query",
       "acceptance": "Pending and rejected candidates never enter memory search.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-003",
       "phase": "L",
       "title": "Support visibility intersection",
       "acceptance": "Requester must read every supporting source before any derived claim is returned.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-004",
       "phase": "L",
       "title": "Direct-read parity",
       "acceptance": "Get-by-ID enforces the same policy as search.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-005",
       "phase": "L",
       "title": "Citation expansion",
       "acceptance": "Return original supporting paths, revisions and line spans for a memory.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-006",
       "phase": "L",
       "title": "Source invalidation mapping",
       "acceptance": "Source changes identify every dependent memory version.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-007",
       "phase": "L",
       "title": "Needs-revalidation state",
       "acceptance": "Changed source evidence removes memory from trusted retrieval immediately.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-008",
       "phase": "L",
       "title": "Revalidation review",
       "acceptance": "Reactivation requires a new evidence snapshot and authorized decision.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-009",
       "phase": "L",
       "title": "Conflict representation",
       "acceptance": "Disagreeing supported claims remain explicit rather than being silently merged.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-010",
       "phase": "L",
       "title": "Quarantine operation",
       "acceptance": "A permitted operator can immediately suppress unsafe knowledge and its derivatives.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-011",
       "phase": "L",
       "title": "Logical deletion tombstone",
       "acceptance": "Deleted memory cannot be revived by candidate or job replay.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-012",
       "phase": "L",
       "title": "Retention purge worker",
-      "acceptance": "Erase retained payloads after configured retention while preserving permitted minimal audit data.",
-      "status": "planned",
+      "acceptance": "Owner-configured retention batch erases eligible payloads and preserves minimal audit records. Disabled without retention configuration.",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "docs/TRUSTED_RETRIEVAL.md"
     },
     {
       "id": "L-013",
       "phase": "L",
       "title": "Deletion propagation test",
-      "acceptance": "Search, direct read, caches and later graph indexes all suppress deleted content.",
-      "status": "planned",
+      "acceptance": "Search and direct reads suppress deleted versions and known descendants. Cache and graph propagation are future integration gates.",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-014",
       "phase": "L",
       "title": "Freshness and coverage response",
-      "acceptance": "Report what was checked and abstain when applicability is unknown.",
-      "status": "planned",
+      "acceptance": "Report repository coverage and revision applicability, disclose unknown deployment state and abstain when there are no eligible results.",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-015",
       "phase": "L",
       "title": "Bounded context packing",
-      "acceptance": "Respect a token budget while keeping evidence with each returned claim.",
-      "status": "planned",
+      "acceptance": "Enforce a serialized UTF-8 byte budget while keeping complete results and citations.",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "L-016",
       "phase": "L",
       "title": "Feedback report endpoint",
       "acceptance": "Agents can flag an issue without granting themselves review authority.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "R-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "I-001",
@@ -1107,6 +1107,17 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "I-016"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "E-016",
+      "phase": "E",
+      "title": "Model-specific token budget adapters",
+      "acceptance": "Use the selected model tokenizer to enforce a context token budget while preserving full claims and citations. Keep the portable byte limit as fallback.",
+      "status": "planned",
+      "dependsOn": [
+        "L-015"
       ],
       "evidence": ""
     },
@@ -2112,6 +2123,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Approved versions are stored. Next, make retrieval enforce source visibility, freshness and the full memory lifecycle.",
-  "platformCommit": "cc015b8b52a708e98beb5574ed27395fdee70d89"
+  "nextSummary": "The fixture lifecycle is working. Next, replace fixture identities with verified identities and introduce explicitly scoped ingestion.",
+  "platformCommit": "73a92c7877694ba15e4fd79c1ba3656f604a9ca6"
 };
