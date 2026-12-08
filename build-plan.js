@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-08",
-  "release": "repository-revocation-contract",
+  "release": "repository-opt-in",
   "scope": "Synthetic fixtures with verified HTTP identity, GitHub entitlement contract tests and reviewed memory. Live integrations and real source ingestion are planned.",
-  "nextTask": "I-004",
-  "testCount": 56,
+  "nextTask": "I-005",
+  "testCount": 60,
   "phases": [
     {
       "id": "F",
@@ -806,12 +806,12 @@ export const BUILD_PLAN = {
       "id": "I-004",
       "phase": "I",
       "title": "Repository opt-in manifest",
-      "acceptance": "No repository is scanned until the owner explicitly selects it.",
-      "status": "planned",
+      "acceptance": "Only explicitly enabled tenant and repository pairs can pass the ingestion start gate. Prove denial before checkout access.",
+      "status": "done",
       "dependsOn": [
         "I-003"
       ],
-      "evidence": ""
+      "evidence": "tests/repository-opt-in.test.ts"
     },
     {
       "id": "I-005",
@@ -820,7 +820,7 @@ export const BUILD_PLAN = {
       "acceptance": "Ingestion reads only configured source locations.",
       "status": "planned",
       "dependsOn": [
-        "L-016"
+        "I-004"
       ],
       "evidence": ""
     },
@@ -2148,6 +2148,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Revocation behavior is defined and tested. Next, require an owner-approved manifest before any repository can be scanned.",
-  "platformCommit": "211155f449e93fe7147b62d5f1a95b083cdd0032"
+  "nextSummary": "Owner-managed repository opt-in is enforced at preflight. Next, constrain which paths an opted-in scanner can read.",
+  "platformCommit": "3ed75a68c436d5dc8275ed35305eba827d6c23e9"
 };

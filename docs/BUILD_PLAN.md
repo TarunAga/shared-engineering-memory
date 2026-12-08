@@ -4,7 +4,7 @@ Updated: 8 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastify
 
 ## Current slice and next step
 
-The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 adds GitHub-derived repository checks tested with simulated GitHub responses. I-003 documents and tests next-request revocation, provider failure and overlapping requests. I-004 starts the repository opt-in manifest. I-017 and I-018 cover live identity and GitHub credential validation.
+The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 adds GitHub-derived repository checks tested with simulated GitHub responses. I-003 documents and tests next-request revocation, provider failure and overlapping requests. I-004 implements the owner-managed repository opt-in gate. I-005 begins the file-level allowlist. I-017 and I-018 cover live identity and GitHub credential validation.
 
 Embeddings, graph traversal, real source ingestion and dreaming remain planned. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
 
@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means implemented with a code/test reference, not a production-readiness claim. `planned` means not built. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 183 small tasks, 70 complete in the fixture prototype. Backend check passed 56 tests.
+Total: 183 small tasks, 71 complete in the fixture prototype. Backend check passed 60 tests.
 
 ## F: Authorized evidence foundation
 
@@ -149,8 +149,8 @@ Exit gate: One explicitly selected repository can be ingested within a declared 
 | I-001 | done | Verified HTTP identity adapter | Validate API access tokens and map the verified subject to an enrolled user and tenant. Reject invalid credentials and fixture-header fallback. | L-016 | tests/http-identity.test.ts |
 | I-002 | done | Repository entitlement adapter | Use a GitHub user token to obtain an allowlisted, tenant-scoped repository decision. Prove source and reviewed-memory access with simulated GitHub responses. | I-001 | tests/http-identity.test.ts |
 | I-003 | done | Revocation behavior contract | Document next-read guarantees, cache limits and in-flight request semantics. | I-002 | tests/http-identity.test.ts |
-| I-004 | planned | Repository opt-in manifest | No repository is scanned until the owner explicitly selects it. | I-003 | Not implemented |
-| I-005 | planned | Path allowlist | Ingestion reads only configured source locations. | L-016 | Not implemented |
+| I-004 | done | Repository opt-in manifest | Only explicitly enabled tenant and repository pairs can pass the ingestion start gate. Prove denial before checkout access. | I-003 | tests/repository-opt-in.test.ts |
+| I-005 | planned | Path allowlist | Ingestion reads only configured source locations. | I-004 | Not implemented |
 | I-006 | planned | Ignore and secret exclusions | Respect exclusions before parsing or sending content elsewhere. | L-016 | Not implemented |
 | I-007 | planned | Symlink containment | A symlink cannot escape the allowed repository root. | L-016 | Not implemented |
 | I-008 | planned | File type and size limits | Binary, generated and oversized files are skipped with safe reason codes. | L-016 | Not implemented |
