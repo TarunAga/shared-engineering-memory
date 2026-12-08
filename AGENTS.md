@@ -14,4 +14,4 @@ This repository currently contains the **Common project website and planning doc
 
 ## Shared committed tracker
 
-The user requested granular ongoing implementation tracking. build-plan.js and docs/BUILD_PLAN.md are the current 183-task ledger; the original 58-ticket content.js plan remains a historical browser-local checklist. Shared statuses must reflect verified code/decisions and link to a pinned private implementation commit. Keep the private platform docs snapshot synchronized. Never mark proposed or future dreaming functionality done without implementation evidence.
+The user requested granular ongoing implementation tracking. build-plan.js and docs/BUILD_PLAN.md are the current 184-task ledger; the original 58-ticket content.js plan remains a historical browser-local checklist. Shared statuses must reflect verified code/decisions and link to a pinned private implementation commit. Keep the private platform docs snapshot synchronized. Never mark proposed or future dreaming functionality done without implementation evidence.

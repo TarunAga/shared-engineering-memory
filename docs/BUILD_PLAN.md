@@ -4,7 +4,7 @@ Updated: 8 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastify
 
 ## Current slice and next step
 
-The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 adds GitHub-derived repository checks tested with simulated GitHub responses. I-003 documents and tests next-request revocation, provider failure and overlapping requests. I-004 implements the owner-managed repository opt-in gate. I-005 through I-016 complete the synthetic Git ingestion and webhook fixtures. I-017 and I-018 cover live identity and GitHub pilot validation.
+The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 adds GitHub-derived repository checks tested with simulated GitHub responses. I-003 documents and tests next-request revocation, provider failure and overlapping requests. I-004 implements the owner-managed repository opt-in gate. I-005 through I-016 complete the synthetic Git ingestion and webhook fixtures. I-019 adds Auth0 and Entra profiles per tenant. I-017 and I-018 cover live identity and GitHub pilot validation.
 
 Embeddings, graph traversal, real source ingestion and dreaming remain planned. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
 
@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means implemented with a code/test reference, not a production-readiness claim. `planned` means not built. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 183 small tasks, 83 complete in the fixture prototype. Backend check passed 64 tests.
+Total: 184 small tasks, 84 complete in the fixture prototype. Backend check passed 68 tests.
 
 ## F: Authorized evidence foundation
 
@@ -162,8 +162,9 @@ Exit gate: One explicitly selected repository can be ingested within a declared 
 | I-014 | done | Webhook authentication | Fixture HTTP intake rejects unsigned, altered, replayed and wrong-installation deliveries before recording metadata. | I-004 | tests/fixture-webhook.test.ts |
 | I-015 | done | Ingestion idempotency | Reject stale or divergent commits and avoid duplicate writes when replaying an already imported snapshot. | I-011 | tests/fixture-ingestion.test.ts |
 | I-016 | done | End-to-end repository fixture | Prove Git-to-PostgreSQL import, permissions, revision changes, deletion and replay with a synthetic Git repository. | I-013, I-014, I-015 | tests/fixture-ingestion.test.ts |
-| I-017 | planned | Validate the pilot identity provider and signing-key rotation | Verify real provider-issued API tokens, client configuration, enrollment removal, and signing-key rotation in the approved pilot environment. | I-001, I-003 | Not implemented |
+| I-017 | planned | Validate the pilot identity provider and signing-key rotation | Verify real Auth0 and Microsoft Entra API tokens, client enrollment removal and signing-key rotation in the approved pilot environments. | I-001, I-003, I-019 | Not implemented |
 | I-018 | planned | Validate live GitHub user consent and token refresh | Provision the approved pilot GitHub App, validate live user-scoped access and signed deliveries on an opted-in private repository, and implement credential refresh and revocation. | I-002, I-003, I-016 | Not implemented |
+| I-019 | done | Per-tenant Auth0 and Entra client profiles | Serve tenants using separate provider, API audience, public keys, client registrations and enrollment. Reject cross-tenant and cross-provider token substitution. | I-001 | tests/tenant-identity.test.ts |
 
 ## E: Local embeddings and hybrid retrieval
 

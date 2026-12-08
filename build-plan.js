@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-08",
-  "release": "synthetic-git-ingestion",
-  "scope": "Verified identity, GitHub entitlements and committed Git ingestion are tested with synthetic inputs. Live identity and GitHub pilot validation are planned.",
+  "release": "tenant-authentication-profiles",
+  "scope": "Auth0 and Entra tenant profiles, GitHub entitlements and committed Git ingestion are tested with synthetic inputs. Live registrations are planned.",
   "nextTask": "I-017",
-  "testCount": 64,
+  "testCount": 68,
   "phases": [
     {
       "id": "F",
@@ -952,11 +952,12 @@ export const BUILD_PLAN = {
       "id": "I-017",
       "phase": "I",
       "title": "Validate the pilot identity provider and signing-key rotation",
-      "acceptance": "Verify real provider-issued API tokens, client configuration, enrollment removal, and signing-key rotation in the approved pilot environment.",
+      "acceptance": "Verify real Auth0 and Microsoft Entra API tokens, client enrollment removal and signing-key rotation in the approved pilot environments.",
       "status": "planned",
       "dependsOn": [
         "I-001",
-        "I-003"
+        "I-003",
+        "I-019"
       ],
       "evidence": ""
     },
@@ -972,6 +973,17 @@ export const BUILD_PLAN = {
         "I-016"
       ],
       "evidence": ""
+    },
+    {
+      "id": "I-019",
+      "phase": "I",
+      "title": "Per-tenant Auth0 and Entra client profiles",
+      "acceptance": "Serve tenants using separate provider, API audience, public keys, client registrations and enrollment. Reject cross-tenant and cross-provider token substitution.",
+      "status": "done",
+      "dependsOn": [
+        "I-001"
+      ],
+      "evidence": "tests/tenant-identity.test.ts"
     },
     {
       "id": "E-001",
@@ -2151,6 +2163,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "The synthetic ingestion and webhook slice is complete. Validate provider-issued access tokens and key rotation in the selected pilot environment.",
-  "platformCommit": "de8680dc0d99c56d0f6faffa45036173a5c7e150"
+  "nextSummary": "Auth0 and Entra profiles share one API. Next, validate actual tokens and key rotation from both pilot registrations.",
+  "platformCommit": "2ae86c05c896b81b0d4347c6c96bcc50b0143590"
 };
