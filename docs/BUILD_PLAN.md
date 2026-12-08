@@ -4,7 +4,7 @@ Updated: 8 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastify
 
 ## Current slice and next step
 
-The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 starts repository entitlements. Validate a live issuer and rotation under I-017 before a real pilot.
+The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 adds GitHub-derived repository checks tested with simulated GitHub responses. I-003 defines the revocation contract. I-017 and I-018 cover live identity and GitHub credential validation.
 
 Embeddings, graph traversal, real source ingestion and dreaming remain planned. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
 
@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means implemented with a code/test reference, not a production-readiness claim. `planned` means not built. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 182 small tasks, 68 complete in the fixture prototype. Backend check passed 53 tests.
+Total: 183 small tasks, 69 complete in the fixture prototype. Backend check passed 55 tests.
 
 ## F: Authorized evidence foundation
 
@@ -147,7 +147,7 @@ Exit gate: One explicitly selected repository can be ingested within a declared 
 | ID | Status | Task | Acceptance | Prerequisites | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | I-001 | done | Verified HTTP identity adapter | Validate API access tokens and map the verified subject to an enrolled user and tenant. Reject invalid credentials and fixture-header fallback. | L-016 | tests/http-identity.test.ts |
-| I-002 | planned | Repository entitlement adapter | Derive source permissions from an authoritative customer system. | I-001 | Not implemented |
+| I-002 | done | Repository entitlement adapter | Use a GitHub user token to obtain an allowlisted, tenant-scoped repository decision. Prove source and reviewed-memory access with simulated GitHub responses. | I-001 | tests/http-identity.test.ts |
 | I-003 | planned | Revocation behavior contract | Document next-read guarantees, cache limits and in-flight request semantics. | I-002 | Not implemented |
 | I-004 | planned | Repository opt-in manifest | No repository is scanned until the owner explicitly selects it. | L-016 | Not implemented |
 | I-005 | planned | Path allowlist | Ingestion reads only configured source locations. | L-016 | Not implemented |
@@ -163,6 +163,7 @@ Exit gate: One explicitly selected repository can be ingested within a declared 
 | I-015 | planned | Ingestion idempotency | Duplicate source events do not duplicate or resurrect records. | L-016 | Not implemented |
 | I-016 | planned | End-to-end repository fixture | A synthetic Git repository proves import, revision and deletion behavior. | L-016 | Not implemented |
 | I-017 | planned | Validate the pilot identity provider and signing-key rotation | Verify real provider-issued API tokens, client configuration, enrollment removal, and signing-key rotation in the approved pilot environment. | I-001, I-003 | Not implemented |
+| I-018 | planned | Validate live GitHub user consent and token refresh | Provision the approved pilot GitHub App, validate actual user-scoped access on opted-in private repositories and implement credential refresh and revocation. | I-002, I-003, I-004 | Not implemented |
 
 ## E: Local embeddings and hybrid retrieval
 

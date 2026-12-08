@@ -25,7 +25,7 @@ The development server binds to loopback only and refuses dotfiles/path traversa
 - **Overview:** product thesis, interactive repository/memory network, document entry points.
 - **Memory lab:** seven illustrative admission scenarios, requester access changes, and freshness controls. These are hand-authored deterministic examples, not real detection or model inference.
 - **Architecture:** clickable system boundaries and ingestion/retrieval perspectives, with full technical references.
-- **Build roadmap:** 182 small tasks across 11 milestones, committed implementation status, acceptance criteria, prerequisite navigation, filters, JSON export and a downloadable Markdown plan.
+- **Build roadmap:** 183 small tasks across 11 milestones, committed implementation status, acceptance criteria, prerequisite navigation, filters, JSON export and a downloadable Markdown plan.
 - **Original checklist:** the preserved 58-ticket blueprint with browser-local checkboxes.
 - **Research desk:** 26 primary sources, categories, text filtering, and local bookmarks.
 - **Document library:** all full Markdown documents with tables of contents, download links, and a Codex kickoff prompt.
@@ -97,6 +97,6 @@ The tracker and implementation have separate Git histories. Repository visibilit
 
 ## Current build tracker
 
-`build-plan.js` is the canonical public task/status ledger. `docs/BUILD_PLAN.md` provides the complete downloadable design and 182 acceptance criteria. The private platform repository holds a matching Markdown/JSON snapshot. Update both repositories together after verified work; no visitor can promote a task through local checkbox state. Completed task evidence links to a pinned commit in the private platform repository and requires repository access.
+`build-plan.js` is the canonical public task/status ledger. `docs/BUILD_PLAN.md` provides the complete downloadable design and 183 acceptance criteria. The private platform repository holds a matching Markdown/JSON snapshot. Update both repositories together after verified work; no visitor can promote a task through local checkbox state. Completed task evidence links to a pinned commit in the private platform repository and requires repository access.
 
-The 68 completed tasks include synthetic evidence, the reviewed-memory lifecycle and verified HTTP identity. I-002 starts authoritative repository entitlements. Dreaming has 27 explicit planned tasks and is not implemented. No model processing or customer code is enabled by the tracker. Current checks: 13 website tests plus syntax checks. Browser checks covered next-task/prerequisite navigation, combined filters, empty results, search, acceptance expansion, preservation of the original checklist and a 678px layout without horizontal overflow; no console errors were observed.
+The 69 completed tasks include verified HTTP identity and the GitHub entitlement adapter verified against simulated responses. I-003 defines revocation behavior. Dreaming has 27 explicit planned tasks and is not implemented. No model processing or customer code is enabled by the tracker. Current checks: 13 website tests plus syntax checks. Browser checks covered next-task/prerequisite navigation, combined filters, empty results, search, acceptance expansion, preservation of the original checklist and a 678px layout without horizontal overflow; no console errors were observed.

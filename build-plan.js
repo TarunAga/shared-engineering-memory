@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-08",
-  "release": "verified-http-identity",
-  "scope": "Synthetic fixtures with verified HTTP identity and reviewed-memory lifecycle. Live provider validation, real ingestion, embeddings, graph and dreaming are planned.",
-  "nextTask": "I-002",
-  "testCount": 53,
+  "release": "github-entitlements",
+  "scope": "Synthetic fixtures with verified HTTP identity, GitHub entitlement contract tests and reviewed memory. Live integrations and real source ingestion are planned.",
+  "nextTask": "I-003",
+  "testCount": 55,
   "phases": [
     {
       "id": "F",
@@ -784,12 +784,12 @@ export const BUILD_PLAN = {
       "id": "I-002",
       "phase": "I",
       "title": "Repository entitlement adapter",
-      "acceptance": "Derive source permissions from an authoritative customer system.",
-      "status": "planned",
+      "acceptance": "Use a GitHub user token to obtain an allowlisted, tenant-scoped repository decision. Prove source and reviewed-memory access with simulated GitHub responses.",
+      "status": "done",
       "dependsOn": [
         "I-001"
       ],
-      "evidence": ""
+      "evidence": "tests/http-identity.test.ts"
     },
     {
       "id": "I-003",
@@ -954,6 +954,19 @@ export const BUILD_PLAN = {
       "dependsOn": [
         "I-001",
         "I-003"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "I-018",
+      "phase": "I",
+      "title": "Validate live GitHub user consent and token refresh",
+      "acceptance": "Provision the approved pilot GitHub App, validate actual user-scoped access on opted-in private repositories and implement credential refresh and revocation.",
+      "status": "planned",
+      "dependsOn": [
+        "I-002",
+        "I-003",
+        "I-004"
       ],
       "evidence": ""
     },
@@ -2135,6 +2148,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Verified users reach the existing permission checks. Next, derive repository entitlements from an authoritative source.",
-  "platformCommit": "118fa5c59208945e37daae08f5da00c81406841d"
+  "nextSummary": "GitHub entitlement checks now feed the shared repository policy. Next, specify revocation timing, failures and in-flight access.",
+  "platformCommit": "49f47be586c2c6af5fcde062b00245ad430d4490"
 };
