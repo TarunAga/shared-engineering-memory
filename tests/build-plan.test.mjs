@@ -28,8 +28,8 @@ test('granular tracker has unique tasks, valid prerequisites and an acyclic depe
 });
 
 test('search and status filters do not confuse personal progress with shared completion',()=>{
-  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'done'}).length,71);
-  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'planned'}).length,112);
+  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'done'}).length,83);
+  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'planned'}).length,100);
   assert.equal(filterBuildTasks(BUILD_PLAN,{query:'D-018'})[0].title,'No authority escalation');
   assert.equal(filterBuildTasks(BUILD_PLAN,{phase:'D',status:'done'}).length,0);
   assert.ok(filterBuildTasks(BUILD_PLAN,{query:'original citations'}).length>0);

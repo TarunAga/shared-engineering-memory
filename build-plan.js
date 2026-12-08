@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-08",
-  "release": "repository-opt-in",
-  "scope": "Synthetic fixtures with verified HTTP identity, GitHub entitlement contract tests and reviewed memory. Live integrations and real source ingestion are planned.",
-  "nextTask": "I-005",
-  "testCount": 60,
+  "release": "synthetic-git-ingestion",
+  "scope": "Verified identity, GitHub entitlements and committed Git ingestion are tested with synthetic inputs. Live identity and GitHub pilot validation are planned.",
+  "nextTask": "I-017",
+  "testCount": 64,
   "phases": [
     {
       "id": "F",
@@ -817,133 +817,136 @@ export const BUILD_PLAN = {
       "id": "I-005",
       "phase": "I",
       "title": "Path allowlist",
-      "acceptance": "Ingestion reads only configured source locations.",
-      "status": "planned",
+      "acceptance": "Read only committed regular blobs selected by literal owner include rules.",
+      "status": "done",
       "dependsOn": [
         "I-004"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-006",
       "phase": "I",
       "title": "Ignore and secret exclusions",
-      "acceptance": "Respect exclusions before parsing or sending content elsewhere.",
-      "status": "planned",
+      "acceptance": "Apply owner exclusions and default sensitive-path exclusions before opening blobs.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-005"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-007",
       "phase": "I",
       "title": "Symlink containment",
-      "acceptance": "A symlink cannot escape the allowed repository root.",
-      "status": "planned",
+      "acceptance": "Reject Git symlink and submodule tree entries without following them.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-005"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-008",
       "phase": "I",
       "title": "File type and size limits",
-      "acceptance": "Binary, generated and oversized files are skipped with safe reason codes.",
-      "status": "planned",
+      "acceptance": "Skip binary, excluded, generated and oversized files with safe reason codes.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-006",
+        "I-007"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-009",
       "phase": "I",
       "title": "Revision identity capture",
-      "acceptance": "Record commit, path, content hash and line mapping per evidence chunk.",
-      "status": "planned",
+      "acceptance": "Record Git commit, file and chunk SHA-256, source path and exact line ranges.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-008"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-010",
       "phase": "I",
       "title": "Deterministic chunking",
-      "acceptance": "Reimporting the same source produces stable chunk identifiers.",
-      "status": "planned",
+      "acceptance": "Produce stable, bounded line chunks and IDs for an identical commit and policy.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-009"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-011",
       "phase": "I",
       "title": "Incremental change detection",
-      "acceptance": "Only changed and deleted sources schedule evidence refresh.",
-      "status": "planned",
+      "acceptance": "Open only changed eligible blobs, preserve unchanged citations and deactivate removed evidence atomically.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-010"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-012",
       "phase": "I",
       "title": "Classifier interface",
-      "acceptance": "Content policy is versioned and independent of any single scanner.",
-      "status": "planned",
+      "acceptance": "Screen whole files through a versioned classifier interface before chunking.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-008"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-013",
       "phase": "I",
       "title": "Quarantine intake",
-      "acceptance": "Suspicious source is withheld from serving and reviewable by an authorized owner.",
-      "status": "planned",
+      "acceptance": "Withhold suspicious fixture bodies and provide owner-only quarantine metadata.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-012"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-014",
       "phase": "I",
       "title": "Webhook authentication",
-      "acceptance": "Reject unsigned, replayed and wrong-installation events.",
-      "status": "planned",
+      "acceptance": "Fixture HTTP intake rejects unsigned, altered, replayed and wrong-installation deliveries before recording metadata.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-004"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-webhook.test.ts"
     },
     {
       "id": "I-015",
       "phase": "I",
       "title": "Ingestion idempotency",
-      "acceptance": "Duplicate source events do not duplicate or resurrect records.",
-      "status": "planned",
+      "acceptance": "Reject stale or divergent commits and avoid duplicate writes when replaying an already imported snapshot.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-011"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-016",
       "phase": "I",
       "title": "End-to-end repository fixture",
-      "acceptance": "A synthetic Git repository proves import, revision and deletion behavior.",
-      "status": "planned",
+      "acceptance": "Prove Git-to-PostgreSQL import, permissions, revision changes, deletion and replay with a synthetic Git repository.",
+      "status": "done",
       "dependsOn": [
-        "L-016"
+        "I-013",
+        "I-014",
+        "I-015"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-ingestion.test.ts"
     },
     {
       "id": "I-017",
@@ -961,12 +964,12 @@ export const BUILD_PLAN = {
       "id": "I-018",
       "phase": "I",
       "title": "Validate live GitHub user consent and token refresh",
-      "acceptance": "Provision the approved pilot GitHub App, validate actual user-scoped access on opted-in private repositories and implement credential refresh and revocation.",
+      "acceptance": "Provision the approved pilot GitHub App, validate live user-scoped access and signed deliveries on an opted-in private repository, and implement credential refresh and revocation.",
       "status": "planned",
       "dependsOn": [
         "I-002",
         "I-003",
-        "I-004"
+        "I-016"
       ],
       "evidence": ""
     },
@@ -2148,6 +2151,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Owner-managed repository opt-in is enforced at preflight. Next, constrain which paths an opted-in scanner can read.",
-  "platformCommit": "3ed75a68c436d5dc8275ed35305eba827d6c23e9"
+  "nextSummary": "The synthetic ingestion and webhook slice is complete. Validate provider-issued access tokens and key rotation in the selected pilot environment.",
+  "platformCommit": "de8680dc0d99c56d0f6faffa45036173a5c7e150"
 };
