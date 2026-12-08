@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-08",
-  "release": "trusted-retrieval-lifecycle",
-  "scope": "Synthetic fixtures with reviewed memory retrieval and lifecycle controls. Production identity, real ingestion, embeddings, graph and dreaming are planned.",
-  "nextTask": "I-001",
-  "testCount": 48,
+  "release": "verified-http-identity",
+  "scope": "Synthetic fixtures with verified HTTP identity and reviewed-memory lifecycle. Live provider validation, real ingestion, embeddings, graph and dreaming are planned.",
+  "nextTask": "I-002",
+  "testCount": 53,
   "phases": [
     {
       "id": "F",
@@ -772,13 +772,13 @@ export const BUILD_PLAN = {
     {
       "id": "I-001",
       "phase": "I",
-      "title": "Production identity adapter",
-      "acceptance": "Replace fixture headers with verified subject and tenant claims.",
-      "status": "planned",
+      "title": "Verified HTTP identity adapter",
+      "acceptance": "Validate API access tokens and map the verified subject to an enrolled user and tenant. Reject invalid credentials and fixture-header fallback.",
+      "status": "done",
       "dependsOn": [
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "tests/http-identity.test.ts"
     },
     {
       "id": "I-002",
@@ -787,7 +787,7 @@ export const BUILD_PLAN = {
       "acceptance": "Derive source permissions from an authoritative customer system.",
       "status": "planned",
       "dependsOn": [
-        "L-016"
+        "I-001"
       ],
       "evidence": ""
     },
@@ -798,7 +798,7 @@ export const BUILD_PLAN = {
       "acceptance": "Document next-read guarantees, cache limits and in-flight request semantics.",
       "status": "planned",
       "dependsOn": [
-        "L-016"
+        "I-002"
       ],
       "evidence": ""
     },
@@ -942,6 +942,18 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "L-016"
+      ],
+      "evidence": ""
+    },
+    {
+      "id": "I-017",
+      "phase": "I",
+      "title": "Validate the pilot identity provider and signing-key rotation",
+      "acceptance": "Verify real provider-issued API tokens, client configuration, enrollment removal, and signing-key rotation in the approved pilot environment.",
+      "status": "planned",
+      "dependsOn": [
+        "I-001",
+        "I-003"
       ],
       "evidence": ""
     },
@@ -2123,6 +2135,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "The fixture lifecycle is working. Next, replace fixture identities with verified identities and introduce explicitly scoped ingestion.",
-  "platformCommit": "73a92c7877694ba15e4fd79c1ba3656f604a9ca6"
+  "nextSummary": "Verified users reach the existing permission checks. Next, derive repository entitlements from an authoritative source.",
+  "platformCommit": "118fa5c59208945e37daae08f5da00c81406841d"
 };
