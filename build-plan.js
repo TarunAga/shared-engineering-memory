@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-08",
-  "release": "github-entitlements",
+  "release": "repository-revocation-contract",
   "scope": "Synthetic fixtures with verified HTTP identity, GitHub entitlement contract tests and reviewed memory. Live integrations and real source ingestion are planned.",
-  "nextTask": "I-003",
-  "testCount": 55,
+  "nextTask": "I-004",
+  "testCount": 56,
   "phases": [
     {
       "id": "F",
@@ -796,11 +796,11 @@ export const BUILD_PLAN = {
       "phase": "I",
       "title": "Revocation behavior contract",
       "acceptance": "Document next-read guarantees, cache limits and in-flight request semantics.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-002"
       ],
-      "evidence": ""
+      "evidence": "tests/http-identity.test.ts"
     },
     {
       "id": "I-004",
@@ -809,7 +809,7 @@ export const BUILD_PLAN = {
       "acceptance": "No repository is scanned until the owner explicitly selects it.",
       "status": "planned",
       "dependsOn": [
-        "L-016"
+        "I-003"
       ],
       "evidence": ""
     },
@@ -2148,6 +2148,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "GitHub entitlement checks now feed the shared repository policy. Next, specify revocation timing, failures and in-flight access.",
-  "platformCommit": "49f47be586c2c6af5fcde062b00245ad430d4490"
+  "nextSummary": "Revocation behavior is defined and tested. Next, require an owner-approved manifest before any repository can be scanned.",
+  "platformCommit": "211155f449e93fe7147b62d5f1a95b083cdd0032"
 };
