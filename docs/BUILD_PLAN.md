@@ -4,7 +4,7 @@ Updated: 9 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastify
 
 ## Current slice and next step
 
-The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 adds GitHub-derived repository checks tested with simulated GitHub responses. I-003 documents and tests next-request revocation, provider failure and overlapping requests. I-004 implements the owner-managed repository opt-in gate. I-005 through I-016 complete the synthetic Git ingestion and webhook fixtures. I-019 adds Auth0 and Entra profiles per tenant. I-017 is parked. E-001 and E-002 establish the lexical retrieval benchmark. E-003 records the local embedding boundary and E-004 is next.
+The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 adds GitHub-derived repository checks tested with simulated GitHub responses. I-003 documents and tests next-request revocation, provider failure and overlapping requests. I-004 implements the owner-managed repository opt-in gate. I-005 through I-016 complete the synthetic Git ingestion and webhook fixtures. I-019 adds Auth0 and Entra profiles per tenant. I-017 is parked. E-001 and E-002 establish the lexical retrieval benchmark. E-003 records the local embedding boundary. E-004 reviews the candidate model and measures local CPU resource use. E-005 is next.
 
 Embeddings, graph traversal, real source ingestion and dreaming remain planned. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
 
@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 87 complete in the fixture prototype. Backend check passed 68 tests.
+Total: 184 small tasks, 88 complete in the fixture prototype. Backend check passed 68 tests.
 
 ## F: Authorized evidence foundation
 
@@ -175,7 +175,7 @@ Exit gate: Semantic retrieval improves relevance without weakening access or dis
 | E-001 | done | Retrieval evaluation set | Create held-out engineering questions, relevant evidence and abstention labels. | I-016 | fixtures/retrieval-eval-v1.json |
 | E-002 | done | Lexical baseline measurement | Measure precision, recall, latency and citation quality before adding vectors. | E-001 | docs/LEXICAL_BASELINE.md |
 | E-003 | done | Embedding boundary decision | Choose an explicitly allowed local or customer-controlled inference runtime. | E-002 | docs/EMBEDDING_BOUNDARY.md |
-| E-004 | planned | Model license and resource review | Record license, RAM, CPU/GPU and supported deployment requirements. | E-003 | Not implemented |
+| E-004 | done | Model license and resource review | Record license, RAM, CPU/GPU and supported deployment requirements. | E-003 | docs/EMBEDDING_CANDIDATE.md |
 | E-005 | planned | Embedding model version identity | Persist model ID, dimension, tokenizer and preprocessing version. | E-004 | Not implemented |
 | E-006 | planned | Bounded embedding input | Embed only approved evidence or reviewed memory, never quarantined raw intake. | E-005 | Not implemented |
 | E-007 | planned | Vector schema and index migration | Keep tenant, classification and evidence version attached to each vector. | E-005 | Not implemented |

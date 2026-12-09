@@ -1,8 +1,8 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-09",
-  "release": "embedding-processing-boundary",
+  "release": "embedding-candidate-review",
   "scope": "Auth0 and Entra tenant profiles, GitHub entitlements and committed Git ingestion are tested with synthetic inputs. Live registrations are planned.",
-  "nextTask": "E-004",
+  "nextTask": "E-005",
   "testCount": 68,
   "phases": [
     {
@@ -1023,11 +1023,11 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Model license and resource review",
       "acceptance": "Record license, RAM, CPU/GPU and supported deployment requirements.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-003"
       ],
-      "evidence": ""
+      "evidence": "docs/EMBEDDING_CANDIDATE.md"
     },
     {
       "id": "E-005",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "The synthetic embedding benchmark will use offline CPU inference. Next, review the candidate model license, artifact size and host resource use. Live identity validation is parked.",
-  "platformCommit": "3503a41a6eb8857780a81381673680c68bde2f77"
+  "nextSummary": "The synthetic embedding candidate has a pinned release and measured CPU resources. Next, persist the model, tokenizer and preprocessing identity. Live identity validation is parked.",
+  "platformCommit": "99d74735b7effb299c38fcebdaf7039b2eeb77bf"
 };
