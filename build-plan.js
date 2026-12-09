@@ -1,8 +1,8 @@
 export const BUILD_PLAN = {
-  "updatedAt": "2026-12-08",
-  "release": "tenant-authentication-profiles",
+  "updatedAt": "2026-12-09",
+  "release": "lexical-retrieval-baseline",
   "scope": "Auth0 and Entra tenant profiles, GitHub entitlements and committed Git ingestion are tested with synthetic inputs. Live registrations are planned.",
-  "nextTask": "I-017",
+  "nextTask": "E-003",
   "testCount": 68,
   "phases": [
     {
@@ -990,22 +990,22 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Retrieval evaluation set",
       "acceptance": "Create held-out engineering questions, relevant evidence and abstention labels.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "fixtures/retrieval-eval-v1.json"
     },
     {
       "id": "E-002",
       "phase": "E",
       "title": "Lexical baseline measurement",
       "acceptance": "Measure precision, recall, latency and citation quality before adding vectors.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
-        "I-016"
+        "E-001"
       ],
-      "evidence": ""
+      "evidence": "docs/LEXICAL_BASELINE.md"
     },
     {
       "id": "E-003",
@@ -1014,7 +1014,7 @@ export const BUILD_PLAN = {
       "acceptance": "Choose an explicitly allowed local or customer-controlled inference runtime.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-002"
       ],
       "evidence": ""
     },
@@ -2163,6 +2163,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Auth0 and Entra profiles share one API. Next, validate actual tokens and key rotation from both pilot registrations.",
-  "platformCommit": "2ae86c05c896b81b0d4347c6c96bcc50b0143590"
+  "nextSummary": "The lexical benchmark is recorded. Next, choose an embedding runtime and define its processing boundary. Live identity validation is parked.",
+  "platformCommit": "75d3623404176747bb4de9a062be4ad4aa4ac6d0"
 };
