@@ -1,8 +1,8 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-09",
-  "release": "lexical-retrieval-baseline",
+  "release": "embedding-processing-boundary",
   "scope": "Auth0 and Entra tenant profiles, GitHub entitlements and committed Git ingestion are tested with synthetic inputs. Live registrations are planned.",
-  "nextTask": "E-003",
+  "nextTask": "E-004",
   "testCount": 68,
   "phases": [
     {
@@ -1012,11 +1012,11 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Embedding boundary decision",
       "acceptance": "Choose an explicitly allowed local or customer-controlled inference runtime.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-002"
       ],
-      "evidence": ""
+      "evidence": "docs/EMBEDDING_BOUNDARY.md"
     },
     {
       "id": "E-004",
@@ -1025,7 +1025,7 @@ export const BUILD_PLAN = {
       "acceptance": "Record license, RAM, CPU/GPU and supported deployment requirements.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-003"
       ],
       "evidence": ""
     },
@@ -1036,7 +1036,7 @@ export const BUILD_PLAN = {
       "acceptance": "Persist model ID, dimension, tokenizer and preprocessing version.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-004"
       ],
       "evidence": ""
     },
@@ -1047,7 +1047,7 @@ export const BUILD_PLAN = {
       "acceptance": "Embed only approved evidence or reviewed memory, never quarantined raw intake.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-005"
       ],
       "evidence": ""
     },
@@ -1058,7 +1058,7 @@ export const BUILD_PLAN = {
       "acceptance": "Keep tenant, classification and evidence version attached to each vector.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-005"
       ],
       "evidence": ""
     },
@@ -1069,7 +1069,8 @@ export const BUILD_PLAN = {
       "acceptance": "Content and model fingerprint prevent duplicate work.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-006",
+        "E-007"
       ],
       "evidence": ""
     },
@@ -1080,7 +1081,7 @@ export const BUILD_PLAN = {
       "acceptance": "Old and new vector spaces cannot be silently mixed.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-008"
       ],
       "evidence": ""
     },
@@ -1091,7 +1092,7 @@ export const BUILD_PLAN = {
       "acceptance": "Eligibility is enforced before candidate exposure; no hidden IDs or counts leak.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-007"
       ],
       "evidence": ""
     },
@@ -1102,7 +1103,7 @@ export const BUILD_PLAN = {
       "acceptance": "Combine lexical and vector ranks against the held-out baseline.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-010"
       ],
       "evidence": ""
     },
@@ -1113,7 +1114,7 @@ export const BUILD_PLAN = {
       "acceptance": "Reranking uses only content permitted for that processing destination.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-010"
       ],
       "evidence": ""
     },
@@ -1124,7 +1125,8 @@ export const BUILD_PLAN = {
       "acceptance": "Vectors and intermediate results cannot revive suppressed content.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-008",
+        "E-010"
       ],
       "evidence": ""
     },
@@ -1135,7 +1137,7 @@ export const BUILD_PLAN = {
       "acceptance": "Provider failure leaves an authorized lexical path and explicit limitations.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-011"
       ],
       "evidence": ""
     },
@@ -1146,7 +1148,10 @@ export const BUILD_PLAN = {
       "acceptance": "Adopt semantic search only after quality, isolation and latency checks pass.",
       "status": "planned",
       "dependsOn": [
-        "I-016"
+        "E-009",
+        "E-012",
+        "E-013",
+        "E-014"
       ],
       "evidence": ""
     },
@@ -2163,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "The lexical benchmark is recorded. Next, choose an embedding runtime and define its processing boundary. Live identity validation is parked.",
-  "platformCommit": "75d3623404176747bb4de9a062be4ad4aa4ac6d0"
+  "nextSummary": "The synthetic embedding benchmark will use offline CPU inference. Next, review the candidate model license, artifact size and host resource use. Live identity validation is parked.",
+  "platformCommit": "3503a41a6eb8857780a81381673680c68bde2f77"
 };
