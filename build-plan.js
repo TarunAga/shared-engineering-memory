@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "release": "embedding-candidate-review",
   "scope": "Auth0 and Entra tenant profiles, GitHub entitlements and committed Git ingestion are tested with synthetic inputs. Live registrations are planned.",
-  "nextTask": "E-006",
-  "testCount": 72,
+  "nextTask": "E-007",
+  "testCount": 84,
   "phases": [
     {
       "id": "F",
@@ -1045,11 +1045,11 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Bounded embedding input",
       "acceptance": "Embed only approved evidence or reviewed memory, never quarantined raw intake.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-005"
       ],
-      "evidence": ""
+      "evidence": "src/embedding-input.ts"
     },
     {
       "id": "E-007",
