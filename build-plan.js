@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-16",
   "release": "embedding-candidate-review",
   "scope": "Auth0 and Entra tenant profiles, GitHub entitlements and committed Git ingestion are tested with synthetic inputs. Live registrations are planned.",
-  "nextTask": "E-005",
-  "testCount": 68,
+  "nextTask": "E-006",
+  "testCount": 72,
   "phases": [
     {
       "id": "F",
@@ -1034,11 +1034,11 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Embedding model version identity",
       "acceptance": "Persist model ID, dimension, tokenizer and preprocessing version.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-004"
       ],
-      "evidence": ""
+      "evidence": "src/embedding-model.ts"
     },
     {
       "id": "E-006",
