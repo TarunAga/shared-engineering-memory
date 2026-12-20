@@ -1,7 +1,7 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-20",
-  "release": "offline-vector-experiment",
-  "scope": "Local embedding jobs and authorized vector retrieval are tested on synthetic fixtures. HTTP and MCP search remain lexical. Graph identity and relations are specified.",
+  "release": "local-codex-memory-demo",
+  "scope": "A local Codex demo verifies synthetic proposal, independent browser review, and fresh-session retrieval with citations. Vector retrieval remains an offline experiment.",
   "nextTask": "E-009",
   "testCount": 94,
   "phases": [
@@ -1243,12 +1243,12 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Codex real-session fixture",
       "acceptance": "A real permitted session retrieves evidence and submits an untrusted candidate.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "docs/LOCAL_MEMORY_DEMO.md"
     },
     {
       "id": "C-008",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Next, test model migration and backfill without mixing vector spaces. Then evaluate hybrid ranking and when to return no result. Live identity validation remains parked.",
-  "platformCommit": "d0f61b09d36196b29e5ab040b4e1409b72cdb6ab"
+  "nextSummary": "Try the local Codex review and retrieval demo. The next implementation task is model migration and backfill without mixing vector spaces.",
+  "platformCommit": "3d4ccd7ebb524c1ffc1f9285653005fd325d52d6"
 };
