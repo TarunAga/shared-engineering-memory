@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
-  "updatedAt": "2026-12-09",
-  "release": "embedding-candidate-review",
-  "scope": "Auth0 and Entra tenant profiles, GitHub entitlements and committed Git ingestion are tested with synthetic inputs. Live registrations are planned.",
-  "nextTask": "E-005",
-  "testCount": 68,
+  "updatedAt": "2026-12-20",
+  "release": "offline-vector-experiment",
+  "scope": "Local embedding jobs and authorized vector retrieval are tested on synthetic fixtures. HTTP and MCP search remain lexical. Graph identity and relations are specified.",
+  "nextTask": "E-009",
+  "testCount": 94,
   "phases": [
     {
       "id": "F",
@@ -1034,45 +1034,45 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Embedding model version identity",
       "acceptance": "Persist model ID, dimension, tokenizer and preprocessing version.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-004"
       ],
-      "evidence": ""
+      "evidence": "src/embedding-model.ts"
     },
     {
       "id": "E-006",
       "phase": "E",
       "title": "Bounded embedding input",
       "acceptance": "Embed only approved evidence or reviewed memory, never quarantined raw intake.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-005"
       ],
-      "evidence": ""
+      "evidence": "src/embedding-input.ts"
     },
     {
       "id": "E-007",
       "phase": "E",
       "title": "Vector schema and index migration",
       "acceptance": "Keep tenant, classification and evidence version attached to each vector.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-005"
       ],
-      "evidence": ""
+      "evidence": "migrations/008_embedding_vectors.sql"
     },
     {
       "id": "E-008",
       "phase": "E",
       "title": "Idempotent embedding job",
       "acceptance": "Content and model fingerprint prevent duplicate work.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-006",
         "E-007"
       ],
-      "evidence": ""
+      "evidence": "src/embedding-jobs.ts"
     },
     {
       "id": "E-009",
@@ -1090,11 +1090,11 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Authorized vector search",
       "acceptance": "Eligibility is enforced before candidate exposure; no hidden IDs or counts leak.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-007"
       ],
-      "evidence": ""
+      "evidence": "src/embedding-jobs.ts"
     },
     {
       "id": "E-011",
@@ -1123,12 +1123,12 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Deletion and revocation propagation",
       "acceptance": "Vectors and intermediate results cannot revive suppressed content.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-008",
         "E-010"
       ],
-      "evidence": ""
+      "evidence": "tests/embedding-jobs.test.ts"
     },
     {
       "id": "E-014",
@@ -1171,12 +1171,12 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Client capability matrix",
       "acceptance": "Record supported versions, config formats and actual tested behavior.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "docs/CLIENT_INTEGRATION.md"
     },
     {
       "id": "C-002",
@@ -1339,36 +1339,36 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Entity identity specification",
       "acceptance": "Separate repositories, services, symbols, contracts, incidents and decisions.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "docs/GRAPH_IDENTITY.md"
     },
     {
       "id": "G-002",
       "phase": "G",
       "title": "Typed relation vocabulary",
       "acceptance": "Define supports, contradicts, supersedes, depends_on and same_entity precisely.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "docs/GRAPH_IDENTITY.md"
     },
     {
       "id": "G-003",
       "phase": "G",
       "title": "Observed versus inferred label",
       "acceptance": "A directly observed dependency is distinct from a model-suggested relationship.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "docs/GRAPH_IDENTITY.md"
     },
     {
       "id": "G-004",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "The synthetic embedding candidate has a pinned release and measured CPU resources. Next, persist the model, tokenizer and preprocessing identity. Live identity validation is parked.",
-  "platformCommit": "99d74735b7effb299c38fcebdaf7039b2eeb77bf"
+  "nextSummary": "Next, test model migration and backfill without mixing vector spaces. Then evaluate hybrid ranking and when to return no result. Live identity validation remains parked.",
+  "platformCommit": "d0f61b09d36196b29e5ab040b4e1409b72cdb6ab"
 };

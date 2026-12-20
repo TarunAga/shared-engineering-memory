@@ -28,8 +28,8 @@ test('granular tracker has unique tasks, valid prerequisites and an acyclic depe
 });
 
 test('search and status filters do not confuse personal progress with shared completion',()=>{
-  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'done'}).length,88);
-  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'planned'}).length,96);
+  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'done'}).length,98);
+  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'planned'}).length,86);
   assert.equal(filterBuildTasks(BUILD_PLAN,{query:'D-018'})[0].title,'No authority escalation');
   assert.equal(filterBuildTasks(BUILD_PLAN,{phase:'D',status:'done'}).length,0);
   assert.ok(filterBuildTasks(BUILD_PLAN,{query:'original citations'}).length>0);
@@ -38,8 +38,8 @@ test('search and status filters do not confuse personal progress with shared com
 
 test('downloadable plan contains every task and privacy/review boundaries',async()=>{
   const text=await readFile(new URL('../docs/BUILD_PLAN.md',import.meta.url),'utf8');
-  for(const task of BUILD_PLAN.tasks)assert.ok(text.includes(`| ${task.id} |`));
+  for(const task of BUILD_PLAN.tasks)assert.ok(text.includes(`| ${task.id} | ${task.status} |`));
   assert.match(text,/does \*\*not\*\* prove a claim is true/);
   assert.match(text,/independent review/);
-  assert.match(text,/Embeddings, graph traversal, real source ingestion and dreaming remain planned/);
+  assert.match(text,/Hybrid serving, graph traversal, real source ingestion and dreaming remain planned/);
 });
