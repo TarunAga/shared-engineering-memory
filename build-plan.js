@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
-  "updatedAt": "2026-12-26",
-  "release": "evidence-support-benchmark",
-  "scope": "Offline evidence checking improved abstention on synthetic fixtures. Fresh challenge results support continued testing while application search stays lexical.",
+  "updatedAt": "2026-12-27",
+  "release": "fixture-graph-and-migrations",
+  "scope": "Synthetic graph visibility, dependency extraction and migration integrity are verified. Multi-part evidence coverage is still under evaluation.",
   "nextTask": "E-015",
-  "testCount": 138,
+  "testCount": 146,
   "phases": [
     {
       "id": "F",
@@ -1387,24 +1387,24 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Graph permissions intersection",
       "acceptance": "An edge is visible only if all endpoints and evidence are visible.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/graph-visibility.test.ts"
     },
     {
       "id": "G-006",
       "phase": "G",
       "title": "Deterministic dependency importer",
       "acceptance": "Parse one supported manifest type without model inference.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/dependency-manifest.test.ts"
     },
     {
       "id": "G-007",
@@ -1870,12 +1870,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Numbered migration ledger",
       "acceptance": "Record migration hashes and reject changed applied migrations.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/migration-ledger.test.ts"
     },
     {
       "id": "O-002",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "E-015 has a deterministic evidence support benchmark. Improve coverage or evaluate a fixture-only preview before changing client retrieval.",
-  "platformCommit": "cdaca2bd71cbbd4f326267e9c03d8ac779a2af33"
+  "nextSummary": "Improve multi-part evidence coverage on fresh synthetic holdouts before any hybrid retrieval preview.",
+  "platformCommit": "e458e2a287aaa899a085fc88c5200534cff6a4bd"
 };
