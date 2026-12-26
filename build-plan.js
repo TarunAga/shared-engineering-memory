@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-bounded-graph",
-  "scope": "Synthetic dependency traversal checks visibility at every hop. The review tool boundary and fixture upgrade rehearsal are verified. Hybrid retrieval is still experimental.",
+  "release": "fixture-restore-and-graph-evaluation",
+  "scope": "Synthetic graph queries honor cross-repository access and preserve unresolved contradictions. A separate PostgreSQL restore rehearsal preserves tombstones and permissions.",
   "nextTask": "E-015",
-  "testCount": 158,
+  "testCount": 159,
   "phases": [
     {
       "id": "F",
@@ -1459,24 +1459,24 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Cross-repository query fixture",
       "acceptance": "A question traverses only visible fictional producer and consumer nodes.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "fixtures/graph-dependency-queries-v1.json"
     },
     {
       "id": "G-012",
       "phase": "G",
       "title": "Contradiction edge fixture",
       "acceptance": "Conflicting claims are shown with separate evidence rather than resolved by frequency.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "fixtures/graph-contradiction-v1.json"
     },
     {
       "id": "G-013",
@@ -1894,12 +1894,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Restore drill",
       "acceptance": "Restore a fixture backup and verify tombstones and permissions survive.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "scripts/rehearse-fixture-restore.ts"
     },
     {
       "id": "O-004",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Freeze a broader independent evidence challenge and measure the value of bounded graph links before considering a retrieval preview.",
-  "platformCommit": "812ce8cb477244494aea33f6d5542681d3398dfb"
+  "nextSummary": "Address low coverage on the new evidence holdout and measure 20-repository fixture behavior before considering a retrieval preview.",
+  "platformCommit": "bb6d7c145398cb895bc0f7d01d4471b794a57db4"
 };
