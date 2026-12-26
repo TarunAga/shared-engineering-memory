@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-client-continuity",
-  "scope": "Synthetic MCP reads include structured original citations. Proposals survive a reconnect under the same identity. The offline evidence checker rejects tested counting-scope mismatches.",
+  "release": "fixture-bounded-graph",
+  "scope": "Synthetic dependency traversal checks visibility at every hop. The review tool boundary and fixture upgrade rehearsal are verified. Hybrid retrieval is still experimental.",
   "nextTask": "E-015",
-  "testCount": 156,
+  "testCount": 158,
   "phases": [
     {
       "id": "F",
@@ -1303,12 +1303,12 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Hostile tool result test",
       "acceptance": "Repository content cannot override memory policy or trigger privileged writes.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "tests/proposals.test.ts"
     },
     {
       "id": "C-013",
@@ -1447,12 +1447,12 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Bounded graph traversal",
       "acceptance": "Enforce hop, node and time limits with policy at each step.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/graph-visibility.test.ts"
     },
     {
       "id": "G-011",
@@ -2014,12 +2014,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Upgrade and rollback runbook",
       "acceptance": "Rehearse failed migration and incompatible worker rollback.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "docs/FIXTURE_UPGRADE.md"
     },
     {
       "id": "O-014",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Extend and freeze an independent evidence holdout before evaluating hybrid release readiness.",
-  "platformCommit": "cf51784a6b5748bcf3a3211dcf09fe7d73dd9a45"
+  "nextSummary": "Freeze a broader independent evidence challenge and measure the value of bounded graph links before considering a retrieval preview.",
+  "platformCommit": "812ce8cb477244494aea33f6d5542681d3398dfb"
 };
