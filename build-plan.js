@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-26",
-  "release": "hybrid-release-gate-held",
-  "scope": "Synthetic holdout evaluation measured hybrid abstention, citation eligibility and latency. Related sources were returned for four unanswerable questions. Application search remains lexical.",
+  "release": "evidence-support-benchmark",
+  "scope": "Offline evidence checking improved abstention on synthetic fixtures. Fresh challenge results support continued testing while application search stays lexical.",
   "nextTask": "E-015",
-  "testCount": 115,
+  "testCount": 138,
   "phases": [
     {
       "id": "F",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "E-015 remains open. Test evidence support for the requested fact on a fresh holdout. G-005 covers graph visibility.",
-  "platformCommit": "70c993defa9835c8bc70d487951d133b7108a743"
+  "nextSummary": "E-015 has a deterministic evidence support benchmark. Improve coverage or evaluate a fixture-only preview before changing client retrieval.",
+  "platformCommit": "cdaca2bd71cbbd4f326267e9c03d8ac779a2af33"
 };
