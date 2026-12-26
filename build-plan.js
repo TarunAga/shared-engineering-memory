@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "twenty-repository-fixture-workload",
-  "scope": "An eight-request concurrent fixture workload matched 800 expected access and freshness results across 20 repositories. The frozen compound holdout still needs coverage work.",
+  "release": "fixture-capture-and-replay",
+  "scope": "Explicit one-line observation capture returns a pending proposal. Alias claims require review. Tombstoned graph sources stay hidden after replay.",
   "nextTask": "E-015",
-  "testCount": 160,
+  "testCount": 162,
   "phases": [
     {
       "id": "F",
@@ -1279,12 +1279,12 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Session capture minimization",
       "acceptance": "Capture selected durable observations rather than entire transcripts by default.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "scripts/capture-observation.ts"
     },
     {
       "id": "C-011",
@@ -1423,12 +1423,12 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Entity resolution proposals",
       "acceptance": "Ambiguous aliases require review before merging identities.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/graph-aliases.test.ts"
     },
     {
       "id": "G-009",
@@ -1495,12 +1495,12 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Graph deletion replay test",
       "acceptance": "Replayed extraction cannot revive a tombstoned node or edge.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/graph-visibility.test.ts"
     },
     {
       "id": "G-015",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Raise frozen evidence holdout coverage and implement independent graph candidate review before any hybrid retrieval preview.",
-  "platformCommit": "9ba5f210bb759550c755a63f8318cb09cd75db3f"
+  "platformCommit": "4631f660817632605f29d5cdc2a6a61c41842b9f"
 };
