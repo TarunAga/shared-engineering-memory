@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-operability",
-  "scope": "Synthetic contract reference extraction, bounded service readiness and source-free HTTP telemetry passed fixture tests. Multi-part evidence remains experimental.",
+  "release": "fixture-client-continuity",
+  "scope": "Synthetic MCP reads include structured original citations. Proposals survive a reconnect under the same identity. The offline evidence checker rejects tested counting-scope mismatches.",
   "nextTask": "E-015",
-  "testCount": 153,
+  "testCount": 156,
   "phases": [
     {
       "id": "F",
@@ -1267,12 +1267,12 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Structured citation presentation",
       "acceptance": "Clients retain original evidence citations in answers.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "C-010",
@@ -1315,24 +1315,24 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Client disconnect recovery",
       "acceptance": "Retries do not duplicate proposals or keep leaked identity state.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "tests/proposals.test.ts"
     },
     {
       "id": "C-014",
       "phase": "C",
       "title": "Integration troubleshooting guide",
       "acceptance": "Document startup, permissions, abstention and boundary-denial behavior.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "docs/LOCAL_MEMORY_DEMO.md"
     },
     {
       "id": "G-001",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Verify wider multi-fact evidence coverage on fresh synthetic questions and inspect remaining abstentions before any hybrid retrieval preview.",
-  "platformCommit": "8541609f54e5de9a1cd14e2e667fe16d96cd0f77"
+  "nextSummary": "Extend and freeze an independent evidence holdout before evaluating hybrid release readiness.",
+  "platformCommit": "cf51784a6b5748bcf3a3211dcf09fe7d73dd9a45"
 };
