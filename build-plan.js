@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-restore-and-graph-evaluation",
-  "scope": "Synthetic graph queries honor cross-repository access and preserve unresolved contradictions. A separate PostgreSQL restore rehearsal preserves tombstones and permissions.",
+  "release": "twenty-repository-fixture-workload",
+  "scope": "An eight-request concurrent fixture workload matched 800 expected access and freshness results across 20 repositories. The frozen compound holdout still needs coverage work.",
   "nextTask": "E-015",
-  "testCount": 159,
+  "testCount": 160,
   "phases": [
     {
       "id": "F",
@@ -1990,24 +1990,24 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Service-level objectives",
       "acceptance": "Define measured targets for retrieval latency and invalidation behavior.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "docs/FIXTURE_WORKLOAD.md"
     },
     {
       "id": "O-012",
       "phase": "O",
       "title": "Load test workload",
       "acceptance": "Exercise representative repository counts, concurrency and permission distributions.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "scripts/evaluate-workload.ts"
     },
     {
       "id": "O-013",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Address low coverage on the new evidence holdout and measure 20-repository fixture behavior before considering a retrieval preview.",
-  "platformCommit": "bb6d7c145398cb895bc0f7d01d4471b794a57db4"
+  "nextSummary": "Raise frozen evidence holdout coverage and implement independent graph candidate review before any hybrid retrieval preview.",
+  "platformCommit": "9ba5f210bb759550c755a63f8318cb09cd75db3f"
 };
