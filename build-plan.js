@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-graph-and-migrations",
-  "scope": "Synthetic graph visibility, dependency extraction and migration integrity are verified. Multi-part evidence coverage is still under evaluation.",
+  "release": "fixture-operability",
+  "scope": "Synthetic contract reference extraction, bounded service readiness and source-free HTTP telemetry passed fixture tests. Multi-part evidence remains experimental.",
   "nextTask": "E-015",
-  "testCount": 146,
+  "testCount": 153,
   "phases": [
     {
       "id": "F",
@@ -1411,12 +1411,12 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Contract reference extractor",
       "acceptance": "Capture explicit event or API references with exact citations.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/contract-references.test.ts"
     },
     {
       "id": "G-008",
@@ -1954,12 +1954,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Safe structured telemetry",
       "acceptance": "Logs exclude source text, credentials and hidden cross-tenant identifiers.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/request-telemetry.test.ts"
     },
     {
       "id": "O-009",
@@ -1978,12 +1978,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Health and readiness checks",
       "acceptance": "Readiness covers required DB and worker capabilities without leaking configuration.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/readiness.test.ts"
     },
     {
       "id": "O-011",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Improve multi-part evidence coverage on fresh synthetic holdouts before any hybrid retrieval preview.",
-  "platformCommit": "e458e2a287aaa899a085fc88c5200534cff6a4bd"
+  "nextSummary": "Verify wider multi-fact evidence coverage on fresh synthetic questions and inspect remaining abstentions before any hybrid retrieval preview.",
+  "platformCommit": "8541609f54e5de9a1cd14e2e667fe16d96cd0f77"
 };
