@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-26",
-  "release": "offline-hybrid-and-graph-storage",
-  "scope": "Offline synthetic retrieval now supports model cutover, hybrid reranking and fallback. Graph versions and citations have owner-only storage. Application search remains lexical.",
+  "release": "hybrid-release-gate-held",
+  "scope": "Synthetic holdout evaluation measured hybrid abstention, citation eligibility and latency. Related sources were returned for four unanswerable questions. Application search remains lexical.",
   "nextTask": "E-015",
-  "testCount": 102,
+  "testCount": 115,
   "phases": [
     {
       "id": "F",
@@ -1153,7 +1153,7 @@ export const BUILD_PLAN = {
         "E-013",
         "E-014"
       ],
-      "evidence": ""
+      "evidence": "docs/HYBRID_RELEASE_GATE.md"
     },
     {
       "id": "E-016",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Expand the benchmark and test abstention on vector-only candidates before the hybrid release gate. G-005 covers graph visibility.",
-  "platformCommit": "ad45acd6642142888455d0e6da3ccf6aaf4ad841"
+  "nextSummary": "E-015 remains open. Test evidence support for the requested fact on a fresh holdout. G-005 covers graph visibility.",
+  "platformCommit": "70c993defa9835c8bc70d487951d133b7108a743"
 };
