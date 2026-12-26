@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
-  "updatedAt": "2026-12-20",
-  "release": "local-codex-memory-demo",
-  "scope": "A local Codex demo verifies synthetic proposal, independent browser review, and fresh-session retrieval with citations. Vector retrieval remains an offline experiment.",
-  "nextTask": "E-009",
-  "testCount": 94,
+  "updatedAt": "2026-12-26",
+  "release": "offline-hybrid-and-graph-storage",
+  "scope": "Offline synthetic retrieval now supports model cutover, hybrid reranking and fallback. Graph versions and citations have owner-only storage. Application search remains lexical.",
+  "nextTask": "E-015",
+  "testCount": 102,
   "phases": [
     {
       "id": "F",
@@ -1079,11 +1079,11 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Model migration and backfill",
       "acceptance": "Old and new vector spaces cannot be silently mixed.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-008"
       ],
-      "evidence": ""
+      "evidence": "tests/embedding-jobs.test.ts"
     },
     {
       "id": "E-010",
@@ -1101,22 +1101,22 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Hybrid fusion",
       "acceptance": "Combine lexical and vector ranks against the held-out baseline.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-010"
       ],
-      "evidence": ""
+      "evidence": "docs/VECTOR_EXPERIMENT.md"
     },
     {
       "id": "E-012",
       "phase": "E",
       "title": "Reranker boundary",
       "acceptance": "Reranking uses only content permitted for that processing destination.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-010"
       ],
-      "evidence": ""
+      "evidence": "src/rerank-policy.ts"
     },
     {
       "id": "E-013",
@@ -1135,11 +1135,11 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Embedding failure fallback",
       "acceptance": "Provider failure leaves an authorized lexical path and explicit limitations.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "E-011"
       ],
-      "evidence": ""
+      "evidence": "tests/hybrid-ranking.test.ts"
     },
     {
       "id": "E-015",
@@ -1375,12 +1375,12 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Edge version schema",
       "acceptance": "Store source and target versions, evidence IDs, relation type and status.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "migrations/010_graph_edges.sql"
     },
     {
       "id": "G-005",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Try the local Codex review and retrieval demo. The next implementation task is model migration and backfill without mixing vector spaces.",
-  "platformCommit": "3d4ccd7ebb524c1ffc1f9285653005fd325d52d6"
+  "nextSummary": "Expand the benchmark and test abstention on vector-only candidates before the hybrid release gate. G-005 covers graph visibility.",
+  "platformCommit": "ad45acd6642142888455d0e6da3ccf6aaf4ad841"
 };

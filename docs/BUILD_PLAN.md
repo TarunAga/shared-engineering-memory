@@ -1,10 +1,10 @@
 # Build plan: evidence-backed shared memory to dreaming
 
-Updated: 20 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastify, PostgreSQL, MCP. Status is a committed snapshot, not a live issue integration. Browser checkboxes do not change this plan.
+Updated: 26 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastify, PostgreSQL, MCP. Status is a committed snapshot, not a live issue integration. Browser checkboxes do not change this plan.
 
 ## Current slice and next step
 
-The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 adds GitHub-derived repository checks tested with simulated GitHub responses. I-003 documents and tests next-request revocation, provider failure and overlapping requests. I-004 implements the owner-managed repository opt-in gate. I-005 through I-016 complete the synthetic Git ingestion and webhook fixtures. I-019 adds Auth0 and Entra profiles per tenant. I-017 is parked. E-001 and E-002 establish the lexical retrieval benchmark. E-003 records the local embedding boundary. E-004 reviews the candidate model and measures local CPU resource use. E-005 persists the model identity in src/embedding-model.ts. E-006 bounds the embedding input in src/embedding-input.ts. E-007, E-008, E-010 and E-013 cover offline synthetic vector storage, indexing, authorized search and invalidation. C-001 records the client capability matrix. G-001 through G-003 define graph identity, relations and provenance. C-007 verifies the working local Codex demo, from a synthetic proposal through independent browser review and fresh-session citation retrieval. E-009 is next.
+The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 adds GitHub-derived repository checks tested with simulated GitHub responses. I-003 documents and tests next-request revocation, provider failure and overlapping requests. I-004 implements the owner-managed repository opt-in gate. I-005 through I-016 complete the synthetic Git ingestion and webhook fixtures. I-019 adds Auth0 and Entra profiles per tenant. I-017 is parked. E-001 and E-002 establish the lexical retrieval benchmark. E-003 records the local embedding boundary. E-004 reviews the candidate model and measures local CPU resource use. E-005 persists the model identity in src/embedding-model.ts. E-006 bounds the embedding input in src/embedding-input.ts. E-007, E-008, E-010 and E-013 cover offline synthetic vector storage, indexing, authorized search and invalidation. C-001 records the client capability matrix. G-001 through G-003 define graph identity, relations and provenance. C-007 verifies the working local Codex demo, from a synthetic proposal through independent browser review and fresh-session citation retrieval. E-009 completes offline fixture cutover and rollback. E-011, E-012 and E-014 add local rank fusion, a rank-only processing boundary and authorized lexical fallback. G-004 stores graph versions and their original citations under owner-only access. E-015 is next.
 
 Hybrid serving, graph traversal, real source ingestion and dreaming remain planned. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
 
@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 99 complete in the fixture prototype. Backend check passed 94 tests.
+Total: 184 small tasks, 104 complete in the fixture prototype. Backend check passed 102 tests.
 
 ## F: Authorized evidence foundation
 
@@ -180,12 +180,12 @@ Exit gate: Semantic retrieval improves relevance without weakening access or dis
 | E-006 | done | Bounded embedding input | Embed only approved evidence or reviewed memory, never quarantined raw intake. | E-005 | src/embedding-input.ts |
 | E-007 | done | Vector schema and index migration | Keep tenant, classification and evidence version attached to each vector. | E-005 | migrations/008_embedding_vectors.sql |
 | E-008 | done | Idempotent embedding job | Content and model fingerprint prevent duplicate work. | E-006, E-007 | src/embedding-jobs.ts |
-| E-009 | planned | Model migration and backfill | Old and new vector spaces cannot be silently mixed. | E-008 | Not implemented |
+| E-009 | done | Model migration and backfill | Old and new vector spaces cannot be silently mixed. | E-008 | tests/embedding-jobs.test.ts |
 | E-010 | done | Authorized vector search | Eligibility is enforced before candidate exposure; no hidden IDs or counts leak. | E-007 | src/embedding-jobs.ts |
-| E-011 | planned | Hybrid fusion | Combine lexical and vector ranks against the held-out baseline. | E-010 | Not implemented |
-| E-012 | planned | Reranker boundary | Reranking uses only content permitted for that processing destination. | E-010 | Not implemented |
+| E-011 | done | Hybrid fusion | Combine lexical and vector ranks against the held-out baseline. | E-010 | docs/VECTOR_EXPERIMENT.md |
+| E-012 | done | Reranker boundary | Reranking uses only content permitted for that processing destination. | E-010 | src/rerank-policy.ts |
 | E-013 | done | Deletion and revocation propagation | Vectors and intermediate results cannot revive suppressed content. | E-008, E-010 | tests/embedding-jobs.test.ts |
-| E-014 | planned | Embedding failure fallback | Provider failure leaves an authorized lexical path and explicit limitations. | E-011 | Not implemented |
+| E-014 | done | Embedding failure fallback | Provider failure leaves an authorized lexical path and explicit limitations. | E-011 | tests/hybrid-ranking.test.ts |
 | E-015 | planned | Hybrid release gate | Adopt semantic search only after quality, isolation and latency checks pass. | E-009, E-012, E-013, E-014 | Not implemented |
 | E-016 | planned | Model-specific token budget adapters | Use the selected model tokenizer to enforce a context token budget while preserving full claims and citations. Keep the portable byte limit as fallback. | L-015 | Not implemented |
 
@@ -219,7 +219,7 @@ Exit gate: Links have explicit meaning, evidence, versions and inherited visibil
 | G-001 | done | Entity identity specification | Separate repositories, services, symbols, contracts, incidents and decisions. | L-016, I-016 | docs/GRAPH_IDENTITY.md |
 | G-002 | done | Typed relation vocabulary | Define supports, contradicts, supersedes, depends_on and same_entity precisely. | L-016, I-016 | docs/GRAPH_IDENTITY.md |
 | G-003 | done | Observed versus inferred label | A directly observed dependency is distinct from a model-suggested relationship. | L-016, I-016 | docs/GRAPH_IDENTITY.md |
-| G-004 | planned | Edge version schema | Store source and target versions, evidence IDs, relation type and status. | L-016, I-016 | Not implemented |
+| G-004 | done | Edge version schema | Store source and target versions, evidence IDs, relation type and status. | L-016, I-016 | migrations/010_graph_edges.sql |
 | G-005 | planned | Graph permissions intersection | An edge is visible only if all endpoints and evidence are visible. | L-016, I-016 | Not implemented |
 | G-006 | planned | Deterministic dependency importer | Parse one supported manifest type without model inference. | L-016, I-016 | Not implemented |
 | G-007 | planned | Contract reference extractor | Capture explicit event or API references with exact citations. | L-016, I-016 | Not implemented |
