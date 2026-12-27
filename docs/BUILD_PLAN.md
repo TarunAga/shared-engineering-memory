@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 124 complete in the fixture prototype. Backend check passed 162 tests.
+Total: 184 small tasks, 125 complete in the fixture prototype. Backend check passed 164 tests.
 
 ## F: Authorized evidence foundation
 
@@ -205,7 +205,7 @@ Exit gate: Real sessions can use reviewed knowledge within explicitly verified p
 | C-008 | planned | OpenCode real-session fixture | Repeat the same workflow with a documented supported version. | I-016, L-016 | Not implemented |
 | C-009 | done | Structured citation presentation | Clients retain original evidence citations in answers. | I-016, L-016 | tests/memory.test.ts |
 | C-010 | done | Session capture minimization | Capture selected durable observations rather than entire transcripts by default. | I-016, L-016 | scripts/capture-observation.ts |
-| C-011 | planned | Session-local scratch memory | Temporary observations expire unless deliberately proposed. | I-016, L-016 | Not implemented |
+| C-011 | done | Session-local scratch memory | Temporary observations expire unless deliberately proposed. | I-016, L-016 | tests/session-scratch.test.ts |
 | C-012 | done | Hostile tool result test | Repository content cannot override memory policy or trigger privileged writes. | I-016, L-016 | tests/proposals.test.ts |
 | C-013 | done | Client disconnect recovery | Retries do not duplicate proposals or keep leaked identity state. | I-016, L-016 | tests/proposals.test.ts |
 | C-014 | done | Integration troubleshooting guide | Document startup, permissions, abstention and boundary-denial behavior. | I-016, L-016 | docs/LOCAL_MEMORY_DEMO.md |

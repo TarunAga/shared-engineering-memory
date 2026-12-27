@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-capture-and-replay",
-  "scope": "Explicit one-line observation capture returns a pending proposal. Alias claims require review. Tombstoned graph sources stay hidden after replay.",
+  "release": "fixture-session-scratch",
+  "scope": "Opt-in fixture scratch observations expire and stay within one client process. The expanded evidence diagnostic records remaining retrieval coverage gaps.",
   "nextTask": "E-015",
-  "testCount": 162,
+  "testCount": 164,
   "phases": [
     {
       "id": "F",
@@ -1291,12 +1291,12 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Session-local scratch memory",
       "acceptance": "Temporary observations expire unless deliberately proposed.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "tests/session-scratch.test.ts"
     },
     {
       "id": "C-012",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Raise frozen evidence holdout coverage and implement independent graph candidate review before any hybrid retrieval preview.",
-  "platformCommit": "4631f660817632605f29d5cdc2a6a61c41842b9f"
+  "platformCommit": "806e2dfa74bce499c1899355087b0c48fd993acb"
 };
