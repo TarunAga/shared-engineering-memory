@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-owner-proposal-grants",
-  "scope": "An explicitly enabled fixture MCP proposal requires a current owner grant for each cited repository, including on a retry. Authorized reads continue independently.",
+  "release": "fixture-proposal-token-lifecycle",
+  "scope": "The fixture owner can issue, rotate and revoke an optional repository-scoped proposal credential. Credential checks and current owner grants govern the write and its retries.",
   "nextTask": "E-015",
-  "testCount": 178,
+  "testCount": 179,
   "phases": [
     {
       "id": "F",
@@ -1231,12 +1231,12 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Client token lifecycle",
       "acceptance": "Issue, rotate and revoke narrowly scoped client credentials.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "tests/proposals.test.ts"
     },
     {
       "id": "C-007",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "50ec82f6a690d45d3ec1e4dc871aa08559928c9b"
+  "platformCommit": "ef50658a4f4ffa237b06595f7f0449a81c9db263"
 };
