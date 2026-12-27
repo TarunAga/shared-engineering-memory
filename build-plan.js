@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-client-disclosure-gate",
-  "scope": "Unverified fixture clients can read current synthetic source and reviewed memory with original citations. Reclassification suppresses the source and dependent memory.",
+  "release": "fixture-owner-proposal-grants",
+  "scope": "An explicitly enabled fixture MCP proposal requires a current owner grant for each cited repository, including on a retry. Authorized reads continue independently.",
   "nextTask": "E-015",
-  "testCount": 177,
+  "testCount": 178,
   "phases": [
     {
       "id": "F",
@@ -1219,12 +1219,12 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Proposal opt-in control",
       "acceptance": "Owner grants bounded proposal capability separately from retrieval.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "tests/proposals.test.ts"
     },
     {
       "id": "C-006",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "ee7a8520bc665613fe50b1c6cda25755abd1edcd"
+  "platformCommit": "50ec82f6a690d45d3ec1e4dc871aa08559928c9b"
 };
