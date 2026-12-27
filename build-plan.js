@@ -1,7 +1,7 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "encrypted-fixture-backup",
-  "scope": "Synthetic PostgreSQL backups can be encrypted locally with an owner-supplied public recipient and restored in a separate authenticated fixture rehearsal.",
+  "release": "fixture-graph-summary-invalidation",
+  "scope": "A stored fixture dependency summary is visible only while every ordered edge and its original citations remain current and authorized.",
   "nextTask": "E-015",
   "testCount": 173,
   "phases": [
@@ -1483,12 +1483,12 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Graph invalidation cascade",
       "acceptance": "A stale source suppresses all dependent active edges and summaries.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/graph-visibility.test.ts"
     },
     {
       "id": "G-014",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "d4caf9cee336e02c794c511c10591ceca35ef6d6"
+  "platformCommit": "f317eaf27251925d0490a0b27f43c0d261bd04ff"
 };

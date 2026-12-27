@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 133 complete in the fixture prototype. Backend check passed 173 tests.
+Total: 184 small tasks, 134 complete in the fixture prototype. Backend check passed 173 tests.
 
 ## F: Authorized evidence foundation
 
@@ -228,7 +228,7 @@ Exit gate: Links have explicit meaning, evidence, versions and inherited visibil
 | G-010 | done | Bounded graph traversal | Enforce hop, node and time limits with policy at each step. | L-016, I-016 | tests/graph-visibility.test.ts |
 | G-011 | done | Cross-repository query fixture | A question traverses only visible fictional producer and consumer nodes. | L-016, I-016 | fixtures/graph-dependency-queries-v1.json |
 | G-012 | done | Contradiction edge fixture | Conflicting claims are shown with separate evidence rather than resolved by frequency. | L-016, I-016 | fixtures/graph-contradiction-v1.json |
-| G-013 | planned | Graph invalidation cascade | A stale source suppresses all dependent active edges and summaries. | L-016, I-016 | Not implemented |
+| G-013 | done | Graph invalidation cascade | A stale source suppresses all dependent active edges and summaries. | L-016, I-016 | tests/graph-visibility.test.ts |
 | G-014 | done | Graph deletion replay test | Replayed extraction cannot revive a tombstoned node or edge. | L-016, I-016 | tests/graph-visibility.test.ts |
 | G-015 | done | Graph utility baseline | Measure whether links improve answers compared with retrieval alone. | L-016, I-016 | scripts/evaluate-graph-utility.ts |
 
