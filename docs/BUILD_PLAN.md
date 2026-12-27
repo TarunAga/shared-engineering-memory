@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 139 complete in the fixture prototype. Backend check passed 179 tests.
+Total: 184 small tasks, 140 complete in the fixture prototype. Backend check passed 180 tests.
 
 ## F: Authorized evidence foundation
 
@@ -202,7 +202,7 @@ Exit gate: Real sessions can use reviewed knowledge within explicitly verified p
 | C-005 | done | Proposal opt-in control | Owner grants bounded proposal capability separately from retrieval. | I-016, L-016 | tests/proposals.test.ts |
 | C-006 | done | Client token lifecycle | Issue, rotate and revoke narrowly scoped client credentials. | I-016, L-016 | tests/proposals.test.ts |
 | C-007 | done | Codex real-session fixture | A real permitted session retrieves evidence and submits an untrusted candidate. | I-016, L-016 | docs/LOCAL_MEMORY_DEMO.md |
-| C-008 | planned | OpenCode real-session fixture | Repeat the same workflow with a documented supported version. | I-016, L-016 | Not implemented |
+| C-008 | done | OpenCode real-session fixture | Repeat the same workflow with a documented supported version. | I-016, L-016 | scripts/rehearse-opencode.ts |
 | C-009 | done | Structured citation presentation | Clients retain original evidence citations in answers. | I-016, L-016 | tests/memory.test.ts |
 | C-010 | done | Session capture minimization | Capture selected durable observations rather than entire transcripts by default. | I-016, L-016 | scripts/capture-observation.ts |
 | C-011 | done | Session-local scratch memory | Temporary observations expire unless deliberately proposed. | I-016, L-016 | tests/session-scratch.test.ts |

@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-proposal-token-lifecycle",
-  "scope": "The fixture owner can issue, rotate and revoke an optional repository-scoped proposal credential. Credential checks and current owner grants govern the write and its retries.",
+  "release": "opencode-fixture-session-rehearsal",
+  "scope": "Actual OpenCode CLI sessions submit a fixture proposal and retrieve its independently approved version with exact citations using a scripted loopback provider.",
   "nextTask": "E-015",
-  "testCount": 179,
+  "testCount": 180,
   "phases": [
     {
       "id": "F",
@@ -1255,12 +1255,12 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "OpenCode real-session fixture",
       "acceptance": "Repeat the same workflow with a documented supported version.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "scripts/rehearse-opencode.ts"
     },
     {
       "id": "C-009",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "ef50658a4f4ffa237b06595f7f0449a81c9db263"
+  "platformCommit": "c597d78e6f2a398c1cadb62f3f40725360dac1a7"
 };
