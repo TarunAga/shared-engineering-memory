@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-lifecycle-outbox-and-quota",
-  "scope": "Synthetic proposal quotas preserve retries under concurrent load. Lifecycle invalidation commits alongside an owner-only outbox record.",
+  "release": "fixture-worker-retry",
+  "scope": "Fixture lifecycle jobs use PostgreSQL leases, persisted retry deadlines and a terminal state when attempts are spent.",
   "nextTask": "E-015",
-  "testCount": 165,
+  "testCount": 166,
   "phases": [
     {
       "id": "F",
@@ -1918,12 +1918,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Bounded retry and dead-letter handling",
       "acceptance": "Failures retry with backoff and stop after a configured limit.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "scripts/fixture-lifecycle-worker.ts"
     },
     {
       "id": "O-006",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Raise frozen evidence holdout coverage and implement independent graph candidate review before any hybrid retrieval preview.",
-  "platformCommit": "0a6a5e4735121e0d19d50888bd865739be7a59cd"
+  "platformCommit": "ff273cac1d2ee02a9bbbe8f3c600f22280e6feb9"
 };
