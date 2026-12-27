@@ -1,7 +1,7 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "independent-fixture-graph-review",
-  "scope": "Independent fixture graph review creates immutable approved edges with exact original citations and checks authority and revocation during the decision.",
+  "release": "encrypted-fixture-backup",
+  "scope": "Synthetic PostgreSQL backups can be encrypted locally with an owner-supplied public recipient and restored in a separate authenticated fixture rehearsal.",
   "nextTask": "E-015",
   "testCount": 173,
   "phases": [
@@ -1882,12 +1882,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Database backup procedure",
       "acceptance": "Create encrypted customer-controlled backups with documented retention.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "docs/FIXTURE_UPGRADE.md#encrypted-fixture-archive"
     },
     {
       "id": "O-003",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "972f473edf5a67377bc4cc4097e2e6fb9660bbae"
+  "platformCommit": "d4caf9cee336e02c794c511c10591ceca35ef6d6"
 };

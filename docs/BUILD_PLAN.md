@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 132 complete in the fixture prototype. Backend check passed 173 tests.
+Total: 184 small tasks, 133 complete in the fixture prototype. Backend check passed 173 tests.
 
 ## F: Authorized evidence foundation
 
@@ -273,7 +273,7 @@ Exit gate: The reviewed-memory loop operates predictably for a real customer-con
 | ID | Status | Task | Acceptance | Prerequisites | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | O-001 | done | Numbered migration ledger | Record migration hashes and reject changed applied migrations. | L-016, I-016 | tests/migration-ledger.test.ts |
-| O-002 | planned | Database backup procedure | Create encrypted customer-controlled backups with documented retention. | L-016, I-016 | Not implemented |
+| O-002 | done | Database backup procedure | Create encrypted customer-controlled backups with documented retention. | L-016, I-016 | docs/FIXTURE_UPGRADE.md#encrypted-fixture-archive |
 | O-003 | done | Restore drill | Restore a fixture backup and verify tombstones and permissions survive. | L-016, I-016 | scripts/rehearse-fixture-restore.ts |
 | O-004 | done | Outbox for lifecycle jobs | Commit state changes and scheduled invalidation work atomically. | L-016, I-016 | migrations/014_fixture_lifecycle_outbox.sql |
 | O-005 | done | Bounded retry and dead-letter handling | Failures retry with backoff and stop after a configured limit. | L-016, I-016 | scripts/fixture-lifecycle-worker.ts |
