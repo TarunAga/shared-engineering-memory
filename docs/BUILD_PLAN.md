@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 128 complete in the fixture prototype. Backend check passed 166 tests.
+Total: 184 small tasks, 130 complete in the fixture prototype. Backend check passed 167 tests.
 
 ## F: Authorized evidence foundation
 
@@ -230,7 +230,7 @@ Exit gate: Links have explicit meaning, evidence, versions and inherited visibil
 | G-012 | done | Contradiction edge fixture | Conflicting claims are shown with separate evidence rather than resolved by frequency. | L-016, I-016 | fixtures/graph-contradiction-v1.json |
 | G-013 | planned | Graph invalidation cascade | A stale source suppresses all dependent active edges and summaries. | L-016, I-016 | Not implemented |
 | G-014 | done | Graph deletion replay test | Replayed extraction cannot revive a tombstoned node or edge. | L-016, I-016 | tests/graph-visibility.test.ts |
-| G-015 | planned | Graph utility baseline | Measure whether links improve answers compared with retrieval alone. | L-016, I-016 | Not implemented |
+| G-015 | done | Graph utility baseline | Measure whether links improve answers compared with retrieval alone. | L-016, I-016 | scripts/evaluate-graph-utility.ts |
 
 ## D: Dreaming: bounded background consolidation
 
@@ -286,7 +286,7 @@ Exit gate: The reviewed-memory loop operates predictably for a real customer-con
 | O-012 | done | Load test workload | Exercise representative repository counts, concurrency and permission distributions. | L-016, I-016 | scripts/evaluate-workload.ts |
 | O-013 | done | Upgrade and rollback runbook | Rehearse failed migration and incompatible worker rollback. | L-016, I-016 | docs/FIXTURE_UPGRADE.md |
 | O-014 | planned | Network egress enforcement | A deployment-level deny policy proves prohibited destinations are unreachable. | L-016, I-016 | Not implemented |
-| O-015 | planned | Threat model review | Review tenant escape, poisoning, privileged writes, model egress and deletion. | L-016, I-016 | Not implemented |
+| O-015 | done | Threat model review | Review tenant escape, poisoning, privileged writes, model egress and deletion. | L-016, I-016 | docs/FIXTURE_THREAT_REVIEW.md |
 | O-016 | planned | Pilot onboarding and exit criteria | An opt-in pilot has a named owner, data boundary and measurable success conditions. | L-016, I-016 | Not implemented |
 
 ## B: Commercial validation

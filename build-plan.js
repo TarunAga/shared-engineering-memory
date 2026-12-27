@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-worker-retry",
-  "scope": "Fixture lifecycle jobs use PostgreSQL leases, persisted retry deadlines and a terminal state when attempts are spent.",
+  "release": "fixture-graph-utility-and-threat-review",
+  "scope": "An offline fixture benchmark measures graph-supported duration answers. The defensive review ties fixture trust controls to tests and records deployment evidence gaps.",
   "nextTask": "E-015",
-  "testCount": 166,
+  "testCount": 167,
   "phases": [
     {
       "id": "F",
@@ -1507,12 +1507,12 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Graph utility baseline",
       "acceptance": "Measure whether links improve answers compared with retrieval alone.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "scripts/evaluate-graph-utility.ts"
     },
     {
       "id": "D-001",
@@ -2038,12 +2038,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Threat model review",
       "acceptance": "Review tenant escape, poisoning, privileged writes, model egress and deletion.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "docs/FIXTURE_THREAT_REVIEW.md"
     },
     {
       "id": "O-016",
@@ -2168,6 +2168,6 @@ export const BUILD_PLAN = {
       "evidence": ""
     }
   ],
-  "nextSummary": "Raise frozen evidence holdout coverage and implement independent graph candidate review before any hybrid retrieval preview.",
-  "platformCommit": "ff273cac1d2ee02a9bbbe8f3c600f22280e6feb9"
+  "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
+  "platformCommit": "bd4ab31122cf890b9612d16fe646700abe6da7bc"
 };
