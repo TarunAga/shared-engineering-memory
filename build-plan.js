@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-tenant-rate-lanes",
-  "scope": "HTTP, MCP and lifecycle jobs use bounded tenant rate lanes with PostgreSQL enforcement and concurrent fixture verification.",
+  "release": "independent-fixture-graph-review",
+  "scope": "Independent fixture graph review creates immutable approved edges with exact original citations and checks authority and revocation during the decision.",
   "nextTask": "E-015",
-  "testCount": 169,
+  "testCount": 173,
   "phases": [
     {
       "id": "F",
@@ -1435,12 +1435,12 @@ export const BUILD_PLAN = {
       "phase": "G",
       "title": "Edge review operation",
       "acceptance": "Only an authorized independent reviewer activates inferred links.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/graph-review.test.ts"
     },
     {
       "id": "G-010",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "0221528770d566385ba57b48332dd9c7499d906e"
+  "platformCommit": "972f473edf5a67377bc4cc4097e2e6fb9660bbae"
 };

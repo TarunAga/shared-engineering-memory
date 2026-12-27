@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 131 complete in the fixture prototype. Backend check passed 169 tests.
+Total: 184 small tasks, 132 complete in the fixture prototype. Backend check passed 173 tests.
 
 ## F: Authorized evidence foundation
 
@@ -224,7 +224,7 @@ Exit gate: Links have explicit meaning, evidence, versions and inherited visibil
 | G-006 | done | Deterministic dependency importer | Parse one supported manifest type without model inference. | L-016, I-016 | tests/dependency-manifest.test.ts |
 | G-007 | done | Contract reference extractor | Capture explicit event or API references with exact citations. | L-016, I-016 | tests/contract-references.test.ts |
 | G-008 | done | Entity resolution proposals | Ambiguous aliases require review before merging identities. | L-016, I-016 | tests/graph-aliases.test.ts |
-| G-009 | planned | Edge review operation | Only an authorized independent reviewer activates inferred links. | L-016, I-016 | Not implemented |
+| G-009 | done | Edge review operation | Only an authorized independent reviewer activates inferred links. | L-016, I-016 | tests/graph-review.test.ts |
 | G-010 | done | Bounded graph traversal | Enforce hop, node and time limits with policy at each step. | L-016, I-016 | tests/graph-visibility.test.ts |
 | G-011 | done | Cross-repository query fixture | A question traverses only visible fictional producer and consumer nodes. | L-016, I-016 | fixtures/graph-dependency-queries-v1.json |
 | G-012 | done | Contradiction edge fixture | Conflicting claims are shown with separate evidence rather than resolved by frequency. | L-016, I-016 | fixtures/graph-contradiction-v1.json |
