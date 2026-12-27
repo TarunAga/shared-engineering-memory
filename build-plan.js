@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-context-budget-and-processing-handshake",
-  "scope": "Fixture MCP initialization declares the synthetic disclosure ceiling, and the context budget can use an optional pinned tokenizer while preserving complete items and citations.",
+  "release": "offline-dreaming-preview",
+  "scope": "A deterministic offline fixture previews shared-source relationships between currently authorized reviewed memories with stable run fingerprints and exact original citations.",
   "nextTask": "E-015",
-  "testCount": 183,
+  "testCount": 184,
   "phases": [
     {
       "id": "F",
@@ -1519,13 +1519,12 @@ export const BUILD_PLAN = {
       "phase": "D",
       "title": "Dreaming ADR",
       "acceptance": "Define input, output, authority, budget and prohibited operations.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
-      "evidence": ""
+      "evidence": "docs/DREAMING_BOUNDARY.md"
     },
     {
       "id": "D-002",
@@ -1535,7 +1534,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1545,26 +1543,24 @@ export const BUILD_PLAN = {
       "phase": "D",
       "title": "Eligible snapshot selector",
       "acceptance": "Select only active reviewed memory and currently permitted evidence.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "D-004",
       "phase": "D",
       "title": "No raw transcript default",
       "acceptance": "Unreviewed session dumps are excluded from the initial dreaming corpus.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "D-005",
@@ -1574,7 +1570,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1587,7 +1582,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1597,13 +1591,12 @@ export const BUILD_PLAN = {
       "phase": "D",
       "title": "Stable run fingerprint",
       "acceptance": "Snapshot, prompt, policy and model versions identify one logical run.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "D-008",
@@ -1613,7 +1606,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1639,7 +1631,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1652,7 +1643,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1665,7 +1655,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1678,7 +1667,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1691,7 +1679,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1704,7 +1691,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1717,7 +1703,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1727,13 +1712,12 @@ export const BUILD_PLAN = {
       "phase": "D",
       "title": "Independent support accounting",
       "acceptance": "Repeated summaries of one source count as one support origin.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "D-018",
@@ -1743,7 +1727,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1756,7 +1739,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1769,7 +1751,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1782,7 +1763,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1795,7 +1775,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1808,7 +1787,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1821,7 +1799,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1834,7 +1811,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -1847,7 +1823,6 @@ export const BUILD_PLAN = {
       "status": "planned",
       "dependsOn": [
         "G-015",
-        "E-015",
         "O-015"
       ],
       "evidence": ""
@@ -2121,7 +2096,7 @@ export const BUILD_PLAN = {
       "dependsOn": [
         "O-016"
       ],
-      "evidence": ""
+      "evidence": "docs/FIXTURE_DATA_INVENTORY.md"
     },
     {
       "id": "B-007",
@@ -2169,5 +2144,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "4bbebadadf4d08a193c6e030b551f2e3f0dbe36d"
+  "platformCommit": "0d380d2b4028d151d6e3e3dee39728649b734a71"
 };

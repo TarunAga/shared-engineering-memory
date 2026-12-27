@@ -6,7 +6,7 @@ Updated: 26 December 2026. Owner: solo builder. Stack: TypeScript, NestJS/Fastif
 
 The synthetic evidence foundation and untrusted proposal intake are implemented and tested. Proposals are immutable, author-private, evidence-gated and excluded from retrieval. Passing a deterministic screen or citing an existing document does **not** prove a claim is true. Independent review is implemented with exact snapshot fingerprints, reviewer grants, self-review rejection, per-source support attestations, immutable versions, expiry and correction links. Automated semantic entailment is not implemented. Trusted retrieval and lifecycle are implemented for fixtures. I-001 adds provider-neutral verified HTTP identity for fixtures. I-002 adds GitHub-derived repository checks tested with simulated GitHub responses. I-003 documents and tests next-request revocation, provider failure and overlapping requests. I-004 implements the owner-managed repository opt-in gate. I-005 through I-016 complete the synthetic Git ingestion and webhook fixtures. I-019 adds Auth0 and Entra profiles per tenant. I-017 is parked. E-001 and E-002 establish the lexical retrieval benchmark. E-003 records the local embedding boundary. E-004 reviews the candidate model and measures local CPU resource use. E-005 persists the model identity in src/embedding-model.ts. E-006 bounds the embedding input in src/embedding-input.ts. E-007, E-008, E-010 and E-013 cover offline synthetic vector storage, indexing, authorized search and invalidation. C-001 records the client capability matrix. G-001 through G-003 define graph identity, relations and provenance. C-007 verifies the working local Codex demo, from a synthetic proposal through independent browser review and fresh-session citation retrieval. E-009 completes offline fixture cutover and rollback. E-011, E-012 and E-014 add local rank fusion, a rank-only processing boundary and authorized lexical fallback. G-004 stores graph versions and their original citations under owner-only access. E-015 evaluated hybrid abstention on an expanded independent holdout. The later evidence support experiment improved abstention after scope fixes. Coverage and preview scope remain open. G-005 verifies graph visibility across endpoints and citations. G-006 extracts dependency declarations from synthetic package manifests. O-001 records applied migration checksums. G-007 extracts explicit contract references. O-008 adds HTTP telemetry with fixed labels, and O-010 verifies fixture database readiness. C-009 adds structured original citations. C-013 verifies proposal retries after reconnect. C-014 documents local demo troubleshooting. G-010 verifies bounded dependency traversal. C-012 tests that source text conveys no review authority. O-013 rehearses fixture upgrade and rollback. G-011 and G-012 evaluate cross-repository paths and unresolved contradictions. O-003 verifies fixture backup and restore. O-011 defines fixture service objectives. O-012 verifies workload behavior across 20 synthetic repositories. C-010 captures selected observations. G-008 produces alias review candidates. G-014 verifies that replay cannot revive graph links to tombstoned sources.
 
-Hybrid serving, graph traversal, real source ingestion and dreaming remain planned. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
+Live hybrid serving, graph-backed client search, real source ingestion and deployed dreaming remain planned. No external inference is enabled. Storage is local; using a model-backed coding client can still send tool output to that client's model provider. Real content requires explicit processing-boundary authorization.
 
 ## What dreaming means for this product
 
@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 142 complete in the fixture prototype. Backend check passed 183 tests.
+Total: 184 small tasks, 147 complete in the fixture prototype. Backend check passed 184 tests.
 
 ## F: Authorized evidence foundation
 
@@ -236,34 +236,36 @@ Exit gate: Links have explicit meaning, evidence, versions and inherited visibil
 
 Exit gate: Background jobs propose useful connections; they never grant access or approve their own outputs.
 
+The approved offline fixture uses lexical retrieval, reviewed evidence and approved graph data. E-015 continues to gate live hybrid search, the model adapter and the dreaming release decision. [Dreaming boundary](DREAMING_BOUNDARY.md)
+
 | ID | Status | Task | Acceptance | Prerequisites | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| D-001 | planned | Dreaming ADR | Define input, output, authority, budget and prohibited operations. | G-015, E-015, O-015 | Not implemented |
-| D-002 | planned | Tenant-scoped job identity | A worker cannot read another tenant or act as a human reviewer. | G-015, E-015, O-015 | Not implemented |
-| D-003 | planned | Eligible snapshot selector | Select only active reviewed memory and currently permitted evidence. | G-015, E-015, O-015 | Not implemented |
-| D-004 | planned | No raw transcript default | Unreviewed session dumps are excluded from the initial dreaming corpus. | G-015, E-015, O-015 | Not implemented |
-| D-005 | planned | Incremental dirty set | Only changed neighborhoods schedule consolidation work. | G-015, E-015, O-015 | Not implemented |
-| D-006 | planned | Leased job claim | A crashed worker releases or expires a job lease safely. | G-015, E-015, O-015 | Not implemented |
-| D-007 | planned | Stable run fingerprint | Snapshot, prompt, policy and model versions identify one logical run. | G-015, E-015, O-015 | Not implemented |
-| D-008 | planned | Per-tenant compute quota | Enforce time, token, candidate and concurrency limits before work starts. | G-015, E-015, O-015 | Not implemented |
+| D-001 | done | Dreaming ADR | Define input, output, authority, budget and prohibited operations. | G-015, O-015 | docs/DREAMING_BOUNDARY.md |
+| D-002 | planned | Tenant-scoped job identity | A worker cannot read another tenant or act as a human reviewer. | G-015, O-015 | Not implemented |
+| D-003 | done | Eligible snapshot selector | Select only active reviewed memory and currently permitted evidence. | G-015, O-015 | tests/memory.test.ts |
+| D-004 | done | No raw transcript default | Unreviewed session dumps are excluded from the initial dreaming corpus. | G-015, O-015 | tests/memory.test.ts |
+| D-005 | planned | Incremental dirty set | Only changed neighborhoods schedule consolidation work. | G-015, O-015 | Not implemented |
+| D-006 | planned | Leased job claim | A crashed worker releases or expires a job lease safely. | G-015, O-015 | Not implemented |
+| D-007 | done | Stable run fingerprint | Snapshot, prompt, policy and model versions identify one logical run. | G-015, O-015 | tests/memory.test.ts |
+| D-008 | planned | Per-tenant compute quota | Enforce time, token, candidate and concurrency limits before work starts. | G-015, O-015 | Not implemented |
 | D-009 | planned | Local inference adapter | No model call runs until its data-processing boundary is explicitly allowed. | G-015, E-015, O-015 | Not implemented |
-| D-010 | planned | Candidate pair generator | Use scoped entities and retrieval to avoid an unbounded all-pairs scan. | G-015, E-015, O-015 | Not implemented |
-| D-011 | planned | Duplicate-memory proposal | Suggest consolidation while preserving every original version and citation. | G-015, E-015, O-015 | Not implemented |
-| D-012 | planned | Potential contradiction proposal | Surface disagreement with both sides and no automatic truth selection. | G-015, E-015, O-015 | Not implemented |
-| D-013 | planned | Cross-repository relation proposal | Suggest typed relationships with cited supporting source spans. | G-015, E-015, O-015 | Not implemented |
-| D-014 | planned | Missing-knowledge question | Produce a bounded question when evidence is insufficient rather than invent a fact. | G-015, E-015, O-015 | Not implemented |
-| D-015 | planned | Derived lineage record | Every proposed note or edge records all leaf evidence and parent versions. | G-015, E-015, O-015 | Not implemented |
-| D-016 | planned | Cycle and depth guard | Prevent recursive summaries from building unlimited self-support chains. | G-015, E-015, O-015 | Not implemented |
-| D-017 | planned | Independent support accounting | Repeated summaries of one source count as one support origin. | G-015, E-015, O-015 | Not implemented |
-| D-018 | planned | No authority escalation | A worker cannot change ACLs, review grants, policy or accepted memory directly. | G-015, E-015, O-015 | Not implemented |
-| D-019 | planned | Untrusted output validation | Model text is parsed against a strict schema and scanned before candidate storage. | G-015, E-015, O-015 | Not implemented |
-| D-020 | planned | Stale snapshot cancellation | Source change or permission revocation cancels or discards the affected output. | G-015, E-015, O-015 | Not implemented |
-| D-021 | planned | Human review inbox | Reviewers can inspect suggested links, citations and rationale before promotion. | G-015, E-015, O-015 | Not implemented |
-| D-022 | planned | Dry-run diff | A run shows proposed additions and supersessions without changing active knowledge. | G-015, E-015, O-015 | Not implemented |
-| D-023 | planned | Rollback by run | An operator can quarantine every derivative of a specific defective run. | G-015, E-015, O-015 | Not implemented |
-| D-024 | planned | Kill switch | Stop scheduling and cancel permitted in-flight work per tenant. | G-015, E-015, O-015 | Not implemented |
-| D-025 | planned | Poisoning and echo evaluation | Test malicious source, repeated false claims and mutually reinforcing summaries. | G-015, E-015, O-015 | Not implemented |
-| D-026 | planned | Dreaming quality experiment | Compare answer quality with and without reviewed suggestions on held-out tasks. | G-015, E-015, O-015 | Not implemented |
+| D-010 | planned | Candidate pair generator | Use scoped entities and retrieval to avoid an unbounded all-pairs scan. | G-015, O-015 | Not implemented |
+| D-011 | planned | Duplicate-memory proposal | Suggest consolidation while preserving every original version and citation. | G-015, O-015 | Not implemented |
+| D-012 | planned | Potential contradiction proposal | Surface disagreement with both sides and no automatic truth selection. | G-015, O-015 | Not implemented |
+| D-013 | planned | Cross-repository relation proposal | Suggest typed relationships with cited supporting source spans. | G-015, O-015 | Not implemented |
+| D-014 | planned | Missing-knowledge question | Produce a bounded question when evidence is insufficient rather than invent a fact. | G-015, O-015 | Not implemented |
+| D-015 | planned | Derived lineage record | Every proposed note or edge records all leaf evidence and parent versions. | G-015, O-015 | Not implemented |
+| D-016 | planned | Cycle and depth guard | Prevent recursive summaries from building unlimited self-support chains. | G-015, O-015 | Not implemented |
+| D-017 | done | Independent support accounting | Repeated summaries of one source count as one support origin. | G-015, O-015 | tests/memory.test.ts |
+| D-018 | planned | No authority escalation | A worker cannot change ACLs, review grants, policy or accepted memory directly. | G-015, O-015 | Not implemented |
+| D-019 | planned | Untrusted output validation | Model text is parsed against a strict schema and scanned before candidate storage. | G-015, O-015 | Not implemented |
+| D-020 | planned | Stale snapshot cancellation | Source change or permission revocation cancels or discards the affected output. | G-015, O-015 | Not implemented |
+| D-021 | planned | Human review inbox | Reviewers can inspect suggested links, citations and rationale before promotion. | G-015, O-015 | Not implemented |
+| D-022 | planned | Dry-run diff | A run shows proposed additions and supersessions without changing active knowledge. | G-015, O-015 | Not implemented |
+| D-023 | planned | Rollback by run | An operator can quarantine every derivative of a specific defective run. | G-015, O-015 | Not implemented |
+| D-024 | planned | Kill switch | Stop scheduling and cancel permitted in-flight work per tenant. | G-015, O-015 | Not implemented |
+| D-025 | planned | Poisoning and echo evaluation | Test malicious source, repeated false claims and mutually reinforcing summaries. | G-015, O-015 | Not implemented |
+| D-026 | planned | Dreaming quality experiment | Compare answer quality with and without reviewed suggestions on held-out tasks. | G-015, O-015 | Not implemented |
 | D-027 | planned | Dreaming release gate | Ship only if utility improves without policy, deletion or contamination regressions. | G-015, E-015, O-015 | Not implemented |
 
 ## O: Operational reliability and private pilot
@@ -300,7 +302,7 @@ Exit gate: Commercial claims follow measured customer value and verified deploym
 | B-003 | planned | Pilot value measurement | Measure repeated investigation time and citation-supported answer usefulness. | O-016 | Not implemented |
 | B-004 | planned | Packaging options | Compare customer-hosted and managed deployment costs and operational responsibility. | O-016 | Not implemented |
 | B-005 | planned | Pricing experiment plan | Test willingness to pay against measured usage and saved effort. | O-016 | Not implemented |
-| B-006 | planned | Data handling inventory | Document actual stored data, retention, processors and deletion paths. | O-016 | Not implemented |
+| B-006 | planned | Data handling inventory | Document actual stored data, retention, processors and deletion paths. | O-016 | docs/FIXTURE_DATA_INVENTORY.md |
 | B-007 | planned | Security questionnaire evidence pack | Link each customer-facing claim to a tested control or mark it unavailable. | O-016 | Not implemented |
 | B-008 | planned | Terms and licensing decision | Choose commercial terms and dependency obligations with appropriate legal review. | O-016 | Not implemented |
 | B-009 | planned | Support and release policy | Define supported versions, response expectations and upgrade commitments. | O-016 | Not implemented |

@@ -25,13 +25,15 @@ test('granular tracker has unique tasks, valid prerequisites and an acyclic depe
   assert.equal(tasks.get(BUILD_PLAN.nextTask).status,'planned');
   assert.equal(tasks.get('E-016').status,'done');
   assert.ok(tasks.get('E-016').dependsOn.includes('L-015'));
+  assert.ok(tasks.get('D-027').dependsOn.includes('E-015'));
+  assert.ok(!tasks.get('D-001').dependsOn.includes('E-015'));
 });
 
 test('search and status filters do not confuse personal progress with shared completion',()=>{
-  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'done'}).length,142);
-  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'planned'}).length,42);
+  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'done'}).length,147);
+  assert.equal(filterBuildTasks(BUILD_PLAN,{status:'planned'}).length,37);
   assert.equal(filterBuildTasks(BUILD_PLAN,{query:'D-018'})[0].title,'No authority escalation');
-  assert.equal(filterBuildTasks(BUILD_PLAN,{phase:'D',status:'done'}).length,0);
+  assert.equal(filterBuildTasks(BUILD_PLAN,{phase:'D',status:'done'}).length,5);
   assert.ok(filterBuildTasks(BUILD_PLAN,{query:'original citations'}).length>0);
   assert.equal(filterBuildTasks(BUILD_PLAN,{query:'no_such_task_at_all'}).length,0);
 });
@@ -41,5 +43,5 @@ test('downloadable plan contains every task and privacy/review boundaries',async
   for(const task of BUILD_PLAN.tasks)assert.ok(text.includes(`| ${task.id} | ${task.status} |`));
   assert.match(text,/does \*\*not\*\* prove a claim is true/);
   assert.match(text,/independent review/);
-  assert.match(text,/Hybrid serving, graph traversal, real source ingestion and dreaming remain planned/);
+  assert.match(text,/Live hybrid serving, graph-backed client search, real source ingestion and deployed dreaming remain planned/);
 });
