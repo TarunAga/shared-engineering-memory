@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-graph-utility-and-threat-review",
-  "scope": "An offline fixture benchmark measures graph-supported duration answers. The defensive review ties fixture trust controls to tests and records deployment evidence gaps.",
+  "release": "fixture-tenant-rate-lanes",
+  "scope": "HTTP, MCP and lifecycle jobs use bounded tenant rate lanes with PostgreSQL enforcement and concurrent fixture verification.",
   "nextTask": "E-015",
-  "testCount": 167,
+  "testCount": 169,
   "phases": [
     {
       "id": "F",
@@ -1930,12 +1930,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Tenant rate limits",
       "acceptance": "Bound reads, proposals and background writes independently.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/fixture-rate.test.ts"
     },
     {
       "id": "O-007",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "bd4ab31122cf890b9612d16fe646700abe6da7bc"
+  "platformCommit": "0221528770d566385ba57b48332dd9c7499d906e"
 };
