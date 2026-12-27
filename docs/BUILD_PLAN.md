@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 125 complete in the fixture prototype. Backend check passed 164 tests.
+Total: 184 small tasks, 127 complete in the fixture prototype. Backend check passed 165 tests.
 
 ## F: Authorized evidence foundation
 
@@ -275,10 +275,10 @@ Exit gate: The reviewed-memory loop operates predictably for a real customer-con
 | O-001 | done | Numbered migration ledger | Record migration hashes and reject changed applied migrations. | L-016, I-016 | tests/migration-ledger.test.ts |
 | O-002 | planned | Database backup procedure | Create encrypted customer-controlled backups with documented retention. | L-016, I-016 | Not implemented |
 | O-003 | done | Restore drill | Restore a fixture backup and verify tombstones and permissions survive. | L-016, I-016 | scripts/rehearse-fixture-restore.ts |
-| O-004 | planned | Outbox for lifecycle jobs | Commit state changes and scheduled invalidation work atomically. | L-016, I-016 | Not implemented |
+| O-004 | done | Outbox for lifecycle jobs | Commit state changes and scheduled invalidation work atomically. | L-016, I-016 | migrations/014_fixture_lifecycle_outbox.sql |
 | O-005 | planned | Bounded retry and dead-letter handling | Failures retry with backoff and stop after a configured limit. | L-016, I-016 | Not implemented |
 | O-006 | planned | Tenant rate limits | Bound reads, proposals and background writes independently. | L-016, I-016 | Not implemented |
-| O-007 | planned | Storage and candidate quotas | A client cannot grow proposal storage without limit. | L-016, I-016 | Not implemented |
+| O-007 | done | Storage and candidate quotas | A client cannot grow proposal storage without limit. | L-016, I-016 | tests/proposals.test.ts |
 | O-008 | done | Safe structured telemetry | Logs exclude source text, credentials and hidden cross-tenant identifiers. | L-016, I-016 | tests/request-telemetry.test.ts |
 | O-009 | planned | Audit schema and retention | Record privileged actions with actor, version and reason under scoped access. | L-016, I-016 | Not implemented |
 | O-010 | done | Health and readiness checks | Readiness covers required DB and worker capabilities without leaking configuration. | L-016, I-016 | tests/readiness.test.ts |

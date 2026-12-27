@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-session-scratch",
-  "scope": "Opt-in fixture scratch observations expire and stay within one client process. The expanded evidence diagnostic records remaining retrieval coverage gaps.",
+  "release": "fixture-lifecycle-outbox-and-quota",
+  "scope": "Synthetic proposal quotas preserve retries under concurrent load. Lifecycle invalidation commits alongside an owner-only outbox record.",
   "nextTask": "E-015",
-  "testCount": 164,
+  "testCount": 165,
   "phases": [
     {
       "id": "F",
@@ -1906,12 +1906,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Outbox for lifecycle jobs",
       "acceptance": "Commit state changes and scheduled invalidation work atomically.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "migrations/014_fixture_lifecycle_outbox.sql"
     },
     {
       "id": "O-005",
@@ -1942,12 +1942,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Storage and candidate quotas",
       "acceptance": "A client cannot grow proposal storage without limit.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "tests/proposals.test.ts"
     },
     {
       "id": "O-008",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Raise frozen evidence holdout coverage and implement independent graph candidate review before any hybrid retrieval preview.",
-  "platformCommit": "806e2dfa74bce499c1899355087b0c48fd993acb"
+  "platformCommit": "0a6a5e4735121e0d19d50888bd865739be7a59cd"
 };
