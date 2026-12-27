@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-graph-summary-invalidation",
-  "scope": "A stored fixture dependency summary is visible only while every ordered edge and its original citations remain current and authorized.",
+  "release": "fixture-privileged-audit",
+  "scope": "Memory review, graph review and lifecycle transitions record minimized audit events atomically with the canonical operation in the synthetic fixture.",
   "nextTask": "E-015",
-  "testCount": 173,
+  "testCount": 175,
   "phases": [
     {
       "id": "F",
@@ -1966,12 +1966,12 @@ export const BUILD_PLAN = {
       "phase": "O",
       "title": "Audit schema and retention",
       "acceptance": "Record privileged actions with actor, version and reason under scoped access.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "docs/FIXTURE_AUDIT.md"
     },
     {
       "id": "O-010",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "f317eaf27251925d0490a0b27f43c0d261bd04ff"
+  "platformCommit": "14a1f7b329bef815f389425ecc13dff8239d8806"
 };

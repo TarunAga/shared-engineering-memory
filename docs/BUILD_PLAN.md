@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 134 complete in the fixture prototype. Backend check passed 173 tests.
+Total: 184 small tasks, 135 complete in the fixture prototype. Backend check passed 175 tests.
 
 ## F: Authorized evidence foundation
 
@@ -280,7 +280,7 @@ Exit gate: The reviewed-memory loop operates predictably for a real customer-con
 | O-006 | done | Tenant rate limits | Bound reads, proposals and background writes independently. | L-016, I-016 | tests/fixture-rate.test.ts |
 | O-007 | done | Storage and candidate quotas | A client cannot grow proposal storage without limit. | L-016, I-016 | tests/proposals.test.ts |
 | O-008 | done | Safe structured telemetry | Logs exclude source text, credentials and hidden cross-tenant identifiers. | L-016, I-016 | tests/request-telemetry.test.ts |
-| O-009 | planned | Audit schema and retention | Record privileged actions with actor, version and reason under scoped access. | L-016, I-016 | Not implemented |
+| O-009 | done | Audit schema and retention | Record privileged actions with actor, version and reason under scoped access. | L-016, I-016 | docs/FIXTURE_AUDIT.md |
 | O-010 | done | Health and readiness checks | Readiness covers required DB and worker capabilities without leaking configuration. | L-016, I-016 | tests/readiness.test.ts |
 | O-011 | done | Service-level objectives | Define measured targets for retrieval latency and invalidation behavior. | L-016, I-016 | docs/FIXTURE_WORKLOAD.md |
 | O-012 | done | Load test workload | Exercise representative repository counts, concurrency and permission distributions. | L-016, I-016 | scripts/evaluate-workload.ts |
