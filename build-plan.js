@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "opencode-fixture-session-rehearsal",
-  "scope": "Actual OpenCode CLI sessions submit a fixture proposal and retrieve its independently approved version with exact citations using a scripted loopback provider.",
+  "release": "fixture-context-budget-and-processing-handshake",
+  "scope": "Fixture MCP initialization declares the synthetic disclosure ceiling, and the context budget can use an optional pinned tokenizer while preserving complete items and citations.",
   "nextTask": "E-015",
-  "testCount": 180,
+  "testCount": 183,
   "phases": [
     {
       "id": "F",
@@ -1160,11 +1160,11 @@ export const BUILD_PLAN = {
       "phase": "E",
       "title": "Model-specific token budget adapters",
       "acceptance": "Use the selected model tokenizer to enforce a context token budget while preserving full claims and citations. Keep the portable byte limit as fallback.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "L-015"
       ],
-      "evidence": ""
+      "evidence": "scripts/evaluate-context-budget.ts"
     },
     {
       "id": "C-001",
@@ -1183,12 +1183,12 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Processing-boundary handshake",
       "acceptance": "Server knows whether client context may leave the customer environment.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "tests/mcp-processing-boundary.test.ts"
     },
     {
       "id": "C-003",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "c597d78e6f2a398c1cadb62f3f40725360dac1a7"
+  "platformCommit": "4bbebadadf4d08a193c6e030b551f2e3f0dbe36d"
 };

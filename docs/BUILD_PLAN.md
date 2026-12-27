@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 140 complete in the fixture prototype. Backend check passed 180 tests.
+Total: 184 small tasks, 142 complete in the fixture prototype. Backend check passed 183 tests.
 
 ## F: Authorized evidence foundation
 
@@ -187,7 +187,7 @@ Exit gate: Semantic retrieval improves relevance without weakening access or dis
 | E-013 | done | Deletion and revocation propagation | Vectors and intermediate results cannot revive suppressed content. | E-008, E-010 | tests/embedding-jobs.test.ts |
 | E-014 | done | Embedding failure fallback | Provider failure leaves an authorized lexical path and explicit limitations. | E-011 | tests/hybrid-ranking.test.ts |
 | E-015 | planned | Hybrid release gate | Adopt semantic search only after quality, isolation and latency checks pass. | E-009, E-012, E-013, E-014 | docs/HYBRID_RELEASE_GATE.md |
-| E-016 | planned | Model-specific token budget adapters | Use the selected model tokenizer to enforce a context token budget while preserving full claims and citations. Keep the portable byte limit as fallback. | L-015 | Not implemented |
+| E-016 | done | Model-specific token budget adapters | Use the selected model tokenizer to enforce a context token budget while preserving full claims and citations. Keep the portable byte limit as fallback. | L-015 | scripts/evaluate-context-budget.ts |
 
 ## C: Codex and OpenCode workflows
 
@@ -196,7 +196,7 @@ Exit gate: Real sessions can use reviewed knowledge within explicitly verified p
 | ID | Status | Task | Acceptance | Prerequisites | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | C-001 | done | Client capability matrix | Record supported versions, config formats and actual tested behavior. | I-016, L-016 | docs/CLIENT_INTEGRATION.md |
-| C-002 | planned | Processing-boundary handshake | Server knows whether client context may leave the customer environment. | I-016, L-016 | Not implemented |
+| C-002 | done | Processing-boundary handshake | Server knows whether client context may leave the customer environment. | I-016, L-016 | tests/mcp-processing-boundary.test.ts |
 | C-003 | done | Disclosure authorization gate | Local transport alone never authorizes source-bearing tool output. | I-016, L-016 | tests/memory.test.ts |
 | C-004 | done | Read-only onboarding default | New clients begin without proposal or administrative capabilities. | I-016, L-016 | tests/proposals.test.ts |
 | C-005 | done | Proposal opt-in control | Owner grants bounded proposal capability separately from retrieval. | I-016, L-016 | tests/proposals.test.ts |
