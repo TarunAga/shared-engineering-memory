@@ -1,9 +1,9 @@
 export const BUILD_PLAN = {
   "updatedAt": "2026-12-27",
-  "release": "fixture-privileged-audit",
-  "scope": "Memory review, graph review and lifecycle transitions record minimized audit events atomically with the canonical operation in the synthetic fixture.",
+  "release": "fixture-client-disclosure-gate",
+  "scope": "Unverified fixture clients can read current synthetic source and reviewed memory with original citations. Reclassification suppresses the source and dependent memory.",
   "nextTask": "E-015",
-  "testCount": 175,
+  "testCount": 177,
   "phases": [
     {
       "id": "F",
@@ -1195,24 +1195,24 @@ export const BUILD_PLAN = {
       "phase": "C",
       "title": "Disclosure authorization gate",
       "acceptance": "Local transport alone never authorizes source-bearing tool output.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "tests/memory.test.ts"
     },
     {
       "id": "C-004",
       "phase": "C",
       "title": "Read-only onboarding default",
       "acceptance": "New clients begin without proposal or administrative capabilities.",
-      "status": "planned",
+      "status": "done",
       "dependsOn": [
         "I-016",
         "L-016"
       ],
-      "evidence": ""
+      "evidence": "tests/proposals.test.ts"
     },
     {
       "id": "C-005",
@@ -2055,7 +2055,7 @@ export const BUILD_PLAN = {
         "L-016",
         "I-016"
       ],
-      "evidence": ""
+      "evidence": "docs/PILOT_REHEARSAL.md"
     },
     {
       "id": "B-001",
@@ -2169,5 +2169,5 @@ export const BUILD_PLAN = {
     }
   ],
   "nextSummary": "Expand frozen evidence holdout coverage and recheck abstention before hybrid serving. Keep the dreaming implementation gate open until E-015 passes.",
-  "platformCommit": "14a1f7b329bef815f389425ecc13dff8239d8806"
+  "platformCommit": "ee7a8520bc665613fe50b1c6cda25755abd1edcd"
 };

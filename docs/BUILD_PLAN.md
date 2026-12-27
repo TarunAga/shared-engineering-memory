@@ -43,7 +43,7 @@ Start with human approval: it adds friction but lets us evaluate contamination b
 
 Each task below has an ID and testable acceptance condition. `done` means verified implementation or a recorded decision with evidence. `planned` means the task is open. Dependencies are minimum milestone prerequisites, not a complete critical-path schedule; tasks within a milestone can be ordered as their design becomes concrete. No invented dates or percentage imply readiness. Add discovered subtasks before starting them, and update code, tests, this plan and the public tracker in the same work session. Public task text contains no customer source or secrets; implementation evidence lives in the private repository.
 
-Total: 184 small tasks, 135 complete in the fixture prototype. Backend check passed 175 tests.
+Total: 184 small tasks, 137 complete in the fixture prototype. Backend check passed 177 tests.
 
 ## F: Authorized evidence foundation
 
@@ -197,8 +197,8 @@ Exit gate: Real sessions can use reviewed knowledge within explicitly verified p
 | --- | --- | --- | --- | --- | --- |
 | C-001 | done | Client capability matrix | Record supported versions, config formats and actual tested behavior. | I-016, L-016 | docs/CLIENT_INTEGRATION.md |
 | C-002 | planned | Processing-boundary handshake | Server knows whether client context may leave the customer environment. | I-016, L-016 | Not implemented |
-| C-003 | planned | Disclosure authorization gate | Local transport alone never authorizes source-bearing tool output. | I-016, L-016 | Not implemented |
-| C-004 | planned | Read-only onboarding default | New clients begin without proposal or administrative capabilities. | I-016, L-016 | Not implemented |
+| C-003 | done | Disclosure authorization gate | Local transport alone never authorizes source-bearing tool output. | I-016, L-016 | tests/memory.test.ts |
+| C-004 | done | Read-only onboarding default | New clients begin without proposal or administrative capabilities. | I-016, L-016 | tests/proposals.test.ts |
 | C-005 | planned | Proposal opt-in control | Owner grants bounded proposal capability separately from retrieval. | I-016, L-016 | Not implemented |
 | C-006 | planned | Client token lifecycle | Issue, rotate and revoke narrowly scoped client credentials. | I-016, L-016 | Not implemented |
 | C-007 | done | Codex real-session fixture | A real permitted session retrieves evidence and submits an untrusted candidate. | I-016, L-016 | docs/LOCAL_MEMORY_DEMO.md |
@@ -287,7 +287,7 @@ Exit gate: The reviewed-memory loop operates predictably for a real customer-con
 | O-013 | done | Upgrade and rollback runbook | Rehearse failed migration and incompatible worker rollback. | L-016, I-016 | docs/FIXTURE_UPGRADE.md |
 | O-014 | planned | Network egress enforcement | A deployment-level deny policy proves prohibited destinations are unreachable. | L-016, I-016 | Not implemented |
 | O-015 | done | Threat model review | Review tenant escape, poisoning, privileged writes, model egress and deletion. | L-016, I-016 | docs/FIXTURE_THREAT_REVIEW.md |
-| O-016 | planned | Pilot onboarding and exit criteria | An opt-in pilot has a named owner, data boundary and measurable success conditions. | L-016, I-016 | Not implemented |
+| O-016 | planned | Pilot onboarding and exit criteria | An opt-in pilot has a named owner, data boundary and measurable success conditions. | L-016, I-016 | docs/PILOT_REHEARSAL.md |
 
 ## B: Commercial validation
 
